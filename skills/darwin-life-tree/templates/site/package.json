@@ -1,0 +1,9 @@
+{
+  "name": "darwin-interview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "达尔文生命树 - 人才全周期管理（招聘 · 入职 · 员工 · 转正）",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

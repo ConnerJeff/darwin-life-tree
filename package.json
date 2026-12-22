@@ -1,0 +1,39 @@
+{
+  "name": "dsh-plugin-darwin-life-tree",
+  "version": "0.1.0",
+  "description": "达尔文生命树 HR 系统 Agent（DeepSeek Harness 插件包）：模块与口径问答、空白站点搭建、只读汇总与定制规范；不携带任何历史业务数据。",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "agent",
+    "hr",
+    "darwin-life-tree"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.3.0-rc.4 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/tools.test.mjs"
+  }
+}

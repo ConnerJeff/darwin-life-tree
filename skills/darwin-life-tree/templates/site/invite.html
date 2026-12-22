@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>员工信息登记 · 达尔文生命树</title>
+<style>
+:root{
+  --bg:#f4f5f7;--card:#fff;--ink:#14161a;--sub:#6b7280;--line:#e3e5ea;--field:#fbfbfc;
+  --accent:#3b3f4a;--accent-soft:rgba(59,63,74,.07);--bad:#c0392b;--ok:#12805c;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d0e10;--card:#16181b;--ink:#eceef1;--sub:#9aa0a8;--line:#2a2d32;--field:#1b1e22;
+    --accent:#d4d7dc;--accent-soft:rgba(255,255,255,.06);--bad:#e0796b;--ok:#4fae8e;}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);min-height:100vh;
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
+  padding:calc(env(safe-area-inset-top) + 0px) 0 calc(env(safe-area-inset-bottom) + 18px);
+}
+.wrap{max-width:600px;margin:0 auto;padding:18px 14px 0}
+.top{display:flex;align-items:center;gap:10px;padding:8px 2px 16px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--card);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:-.02em;flex-shrink:0}
+.top-t{font-size:15px;font-weight:750;letter-spacing:-.01em}
+.top-s{font-size:11.5px;color:var(--sub);margin-top:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;
+  box-shadow:0 1px 2px rgba(0,0,0,.03),0 12px 30px -22px rgba(0,0,0,.22);margin-bottom:14px}
+h1{font-size:19px;line-height:1.35;margin:0 0 6px;font-weight:780;letter-spacing:-.02em}
+.lead{font-size:12.5px;color:var(--sub);margin:0}
+.sec{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.sec:first-of-type{margin-top:16px;padding-top:0;border-top:none}
+.sec-t{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:750;color:var(--sub);
+  letter-spacing:.02em;margin:0 0 4px}
+.sec-t i{width:3px;height:12px;border-radius:2px;background:var(--accent);opacity:.5;display:block}
+.f{margin-top:12px}
+.f label{display:block;font-size:12px;font-weight:650;color:var(--sub);margin-bottom:6px}
+.f label b{color:var(--bad);font-weight:700;margin-left:2px}
+.f input,.f select{width:100%;padding:12px 13px;font-size:15px;line-height:1.4;color:var(--ink);
+  background:var(--field);border:1px solid var(--line);border-radius:11px;outline:none;font-family:inherit;
+  transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa0a8' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.f input:focus,.f select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.f input:disabled{opacity:.65;background:transparent}
+.f input::placeholder{color:var(--sub);opacity:.65}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid .f{min-width:0}
+.hint{font-size:11px;color:var(--sub);margin-top:5px;line-height:1.5}
+.err{border-color:var(--bad)!important}
+.errmsg{font-size:11.5px;color:var(--bad);margin-top:5px;display:none}
+.errmsg.on{display:block}
+.submit{width:100%;margin-top:22px;padding:14px;border:none;border-radius:12px;background:var(--ink);
+  color:var(--card);font-size:15px;font-weight:700;letter-spacing:.01em;cursor:pointer;font-family:inherit;
+  transition:opacity .15s,transform .12s}
+.submit:active{transform:scale(.99)}
+.submit[disabled]{opacity:.55;cursor:default}
+.foot{text-align:center;font-size:11px;color:var(--sub);line-height:1.7;padding:4px 12px 0}
+.state{padding:26px 18px;text-align:center}
+.state .ico{width:46px;height:46px;border-radius:14px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft)}
+.state .ico svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.state h2{font-size:16px;margin:0 0 6px;font-weight:750}
+.state p{font-size:12.5px;color:var(--sub);margin:0 0 14px;line-height:1.7}
+.state .ok .ico{background:rgba(18,128,92,.10)}
+.state .ok .ico svg{stroke:var(--ok)}
+.btn-link{display:inline-block;padding:10px 18px;border:1px solid var(--line);border-radius:10px;
+  font-size:12.5px;color:var(--ink);text-decoration:none;background:var(--field);cursor:pointer;font-family:inherit}
+#topErr{margin-bottom:12px}
+.banner{display:none;align-items:flex-start;gap:8px;font-size:12px;padding:10px 12px;border-radius:11px;
+  background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.22);color:var(--bad);line-height:1.6}
+.banner.on{display:flex}
+.spin{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;
+  animation:sp .8s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:400px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="mark">达</div>
+    <div><div class="top-t">员工信息登记</div><div class="top-s" id="topSub">达尔文生命树 · 人事档案</div></div>
+  </div>
+
+  <div class="card" id="bootCard">
+    <div style="padding:26px 0"><div class="spin"></div>
+      <p style="text-align:center;color:var(--sub);font-size:12.5px;margin:14px 0 0">正在读取邀请信息…</p></div>
+  </div>
+
+  <div class="card" id="errCard" style="display:none">
+    <div class="state">
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg></div>
+      <h2>这个链接暂时打不开</h2>
+      <p id="errTxt">邀请链接可能已失效、已停用或超过有效期。<br>请联系 HR 重新发一个链接给你。</p>
+      <button class="btn-link" onclick="location.reload()">重新加载</button>
+    </div>
+  </div>
+
+  <form class="card" id="form" style="display:none" autocomplete="off" novalidate>
+    <h1 id="formTitle">填写你的入职信息</h1>
+    <p class="lead" id="formLead">请按证件信息如实填写，带 <b style="color:var(--bad)">*</b> 为必填。提交后会自动进入公司 HR 系统，无需再手写纸质表。</p>
+    <div class="banner" id="topErr"></div>
+
+    <div class="sec">
+      <div class="sec-t"><i></i>基本信息</div>
+      <div class="f"><label>姓名<b>*</b></label><input id="name" maxlength="20" placeholder="与身份证一致"></div>
+      <div class="grid">
+        <div class="f"><label>手机号<b>*</b></label><input id="phone" inputmode="numeric" maxlength="11" placeholder="11 位手机号"><div class="errmsg" id="e_phone">请填写正确的 11 位手机号</div></div>
+        <div class="f"><label>身份证号</label><input id="idNo" maxlength="18" placeholder="18 位，末位可为 X"><div class="errmsg" id="e_idNo">身份证号为 18 位，末位可为 X</div></div>
+      </div>
+      <div class="f"><label>邮箱</label><input id="email" type="email" maxlength="60" placeholder="选填，用于开通企业邮箱"></div>
+      <div class="f"><label>户籍所在地</label><input id="hukou" maxlength="40" placeholder="选填，如：江苏南京"></div>
+      <div class="f"><label>现居住地址</label><input id="address" maxlength="80" placeholder="选填，用于寄送工牌与合同"></div>
+    </div>
+
+    <div class="sec" id="jobSec">
+      <div class="sec-t"><i></i>任职信息</div>
+      <div class="grid">
+        <div class="f"><label>所属部门</label><input id="dept" maxlength="20" placeholder="如：研发部"></div>
+        <div class="f"><label>岗位</label><input id="pos" maxlength="30" placeholder="如：前端工程师"></div>
+      </div>
+      <div class="grid">
+        <div class="f"><label>预计入职日</label><input id="onboardDate" type="date"></div>
+        <div class="f"><label>试用期</label><input id="probation" maxlength="14" placeholder="如：3 个月 / 实习 6 个月"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-t"><i></i>紧急联系人</div>
+      <div class="grid">
+        <div class="f"><label>姓名</label><input id="emName" maxlength="20" placeholder="姓名"></div>
+        <div class="f"><label>与本人关系</label><select id="emRelation">
+          <option value="">请选择</option><option>父母</option><option>配偶</option><option>子女</option>
+          <option>兄弟姐妹</option><option>朋友</option><option>其他</option></select></div>
+      </div>
+      <div class="f"><label>手机号</label><input id="emPhone" inputmode="numeric" maxlength="11" placeholder="11 位手机号"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-t"><i></i>工资卡</div>
+      <div class="grid">
+        <div class="f"><label>户名</label><input id="bankName" maxlength="20" placeholder="须与姓名一致"></div>
+        <div class="f"><label>银行卡号</label><input id="bankNo" inputmode="numeric" maxlength="25" placeholder="12–19 位"><div class="errmsg" id="e_bankNo">银行卡号为 12–19 位数字</div></div>
+      </div>
+      <div class="f"><label>开户行 / 支行</label><input id="bankBranch" maxlength="40" placeholder="如：招商银行上海分行营业部"></div>
+      <p class="hint">工资卡信息仅用于发薪，HR 与财务可见。</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-t"><i></i>最高学历</div>
+      <div class="grid">
+        <div class="f"><label>学校</label><input id="school" maxlength="40" placeholder="如：华东师范大学"></div>
+        <div class="f"><label>专业</label><input id="major" maxlength="40" placeholder="如：计算机科学与技术"></div>
+      </div>
+      <div class="grid">
+        <div class="f"><label>学历层次</label><select id="degree">
+          <option value="">请选择</option><option>高中及以下</option><option>大专</option>
+          <option>本科</option><option>硕士</option><option>博士</option></select></div>
+        <div class="f"><label>毕业时间</label><input id="eduEnd" type="month"></div>
+      </div>
+    </div>
+
+    <button class="submit" id="btnSubmit" type="submit">提交</button>
+    <p class="foot" id="footNote">提交后信息直接进入公司人事系统，仅用于建档与办理入职手续。<br>如内容有误，可重新打开本链接再次提交，HR 会以最新一次为准。</p>
+  </form>
+
+  <div class="card" id="doneCard" style="display:none">
+    <div class="state ok">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></svg></div>
+      <h2>提交成功，谢谢！</h2>
+      <p>你的资料已同步到公司 HR 系统（通常几秒内到账）。<br>HR 核对后如需补充材料会再与你联系。</p>
+      <button class="btn-link" onclick="resetForm()">再填一次 / 修改内容</button>
+    </div>
+  </div>
+
+  <p class="foot" style="margin-top:6px">达尔文生命树 · 员工信息登记 · 本页面仅用于人事建档</p>
+</div>
+
+<script>
+var T = new URLSearchParams(location.search).get("t") || "";
+/* 应用网关要求请求带 sharecode，缺少会被拦成「链接不完整」，所以整条链路都要带上 */
+var SC = new URLSearchParams(location.search).get("sharecode") || "";
+function qsSC(first) { return SC ? (first ? "?" : "&") + "sharecode=" + encodeURIComponent(SC) : ""; }
+var META = null;
+var $ = function (id) { return document.getElementById(id); };
+function showErr(msg) {
+  $("bootCard").style.display = "none";
+  $("form").style.display = "none";
+  $("doneCard").style.display = "none";
+  $("errCard").style.display = "";
+  if (msg) $("errTxt").innerHTML = msg;
+}
+function topErr(msg) {
+  var b = $("topErr");
+  if (!msg) { b.classList.remove("on"); return; }
+  b.innerHTML = msg; b.classList.add("on");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function fieldErr(id, on) {
+  var el = $(id), m = $("e_" + id);
+  if (el) el.classList.toggle("err", !!on);
+  if (m) m.classList.toggle("on", !!on);
+}
+var bootTries = 0;
+function waiting() {
+  $("bootCard").innerHTML = '<div style="padding:26px 0"><div class="spin"></div>' +
+    '<p style="text-align:center;color:var(--sub);font-size:12.5px;margin:14px 0 0">正在确认邀请有效性…</p></div>';
+}
+function boot() {
+  if (!T) return showErr("链接缺少邀请参数，请让 HR 重新发一个完整的链接。");
+  fetch("/api/invite?t=" + encodeURIComponent(T) + qsSC(false), { cache: "no-store" })
+    .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) })
+    .then(function (res) {
+      if (!res.ok || !res.j || !res.j.ok) {
+        var why = res.j && res.j.error;
+        /* 刚生成的邀请可能还没同步到云端：自动等一会儿，别让填写的人以为链接坏了 */
+        if (why === "missing" && bootTries < 8) { bootTries++; waiting(); setTimeout(boot, 1500); return; }
+        return showErr(why === "closed" ? "这个邀请已被停用。<br>请联系 HR 重新发一个链接。"
+          : why === "expired" ? "这个邀请已超过有效期。<br>请联系 HR 重新发一个链接。"
+            : why === "missing" ? "这个邀请还没有生效（可能刚生成）。<br>请稍等几十秒后重新打开，或让 HR 重新发一次。"
+              : null);
+      }
+      META = res.j;
+      if (META.by) $("topSub").textContent = "达尔文生命树 · 人事档案 · 由 " + META.by + " 邀请";
+      if (META.mode === "fill") {
+        $("formTitle").textContent = "补充 / 核对你的资料";
+        $("formLead").innerHTML = "请核对并补全下面的信息，提交后自动更新到你的员工档案。带 <b style=\"color:var(--bad)\">*</b> 为必填。";
+        $("jobSec").style.display = "none";
+        $("footNote").innerHTML = "提交后直接更新你现有的员工档案，HR 会以最新一次为准。";
+      }
+      if (META.name) { var n = $("name"); n.value = META.name; n.readOnly = (META.mode === "fill"); }
+      if (META.dept) $("dept").value = META.dept;
+      if (META.posName) $("pos").value = META.posName;
+      if (META.onboardDate) $("onboardDate").value = META.onboardDate;
+      if (META.probation) $("probation").value = META.probation;
+      $("bootCard").style.display = "none";
+      $("form").style.display = "";
+    })
+    .catch(function () { showErr("网络异常，读取邀请信息失败。<br>请检查网络后重新打开链接。"); });
+}
+function val(id) { var el = $(id); return el ? String(el.value || "").trim() : ""; }
+function submit(e) {
+  e.preventDefault();
+  topErr("");
+  var name = val("name"), phone = val("phone").replace(/\s/g, ""), idNo = val("idNo").replace(/\s/g, "").toUpperCase();
+  fieldErr("phone", false); fieldErr("idNo", false); fieldErr("bankNo", false);
+  if (!name) return topErr("请填写姓名。");
+  if (!/^1[3-9]\d{9}$/.test(phone)) { fieldErr("phone", true); return topErr("请填写正确的 11 位手机号。"); }
+  if (idNo && !/^\d{17}[\dX]$/.test(idNo)) { fieldErr("idNo", true); return topErr("身份证号为 18 位，末位可为 X。请核对后重填。"); }
+  var bankNo = val("bankNo").replace(/\s/g, "");
+  if (bankNo && !/^\d{12,19}$/.test(bankNo)) { fieldErr("bankNo", true); return topErr("银行卡号为 12–19 位数字。"); }
+  var emName = val("emName"), emPhone = val("emPhone").replace(/\s/g, "");
+  if (emName && emPhone && emName === name) return topErr("紧急联系人不能填本人。");
+  if (emPhone && !/^[0-9+\-]{6,20}$/.test(emPhone)) return topErr("紧急联系人手机号格式不正确。");
+
+  var data = {
+    name: name, phone: phone, idNo: idNo, email: val("email"), hukou: val("hukou"), address: val("address"),
+    dept: val("dept"), pos: val("pos"), onboardDate: val("onboardDate"), probation: val("probation"),
+    emName: emName, emRelation: val("emRelation"), emPhone: emPhone,
+    bankName: val("bankName"), bankNo: bankNo, bankBranch: val("bankBranch"),
+    school: val("school"), major: val("major"), degree: val("degree"), eduEnd: val("eduEnd")
+  };
+  if (META && META.mode === "fill") { data.dept = ""; data.pos = ""; data.onboardDate = ""; data.probation = ""; }
+
+  var btn = $("btnSubmit");
+  btn.disabled = true; btn.textContent = "提交中…";
+  fetch("/api/invite/submit" + qsSC(true), {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ t: T, data: data })
+  }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) })
+    .then(function (res) {
+      if (!res.ok || !res.j || !res.j.ok) throw new Error((res.j && res.j.error) || "提交失败");
+      $("form").style.display = "none";
+      $("doneCard").style.display = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    })
+    .catch(function (err) {
+      btn.disabled = false; btn.textContent = "提交";
+      var m = String(err && err.message || "");
+      if (m === "closed" || m === "expired") return showErr("这个邀请已失效，请联系 HR 重新发一个链接。");
+      if (m === "missing") return topErr("邀请还没有生效，请等几十秒后再点「提交」，或让 HR 重新发一次链接。");
+      topErr("提交失败：" + (m === "frequent" ? "提交过于频繁，请稍后再试。" : "网络或服务异常，请稍后重试。"));
+    });
+}
+function resetForm() {
+  $("doneCard").style.display = "none";
+  $("form").style.display = "";
+  var b = $("btnSubmit"); b.disabled = false; b.textContent = "提交";
+  topErr("");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("form").addEventListener("submit", submit);
+$("idNo").addEventListener("blur", function () {
+  var v = this.value.replace(/\s/g, "").toUpperCase(); this.value = v;
+  fieldErr("idNo", !!(v && !/^\d{17}[\dX]$/.test(v)));
+});
+$("phone").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 11); });
+boot();
+</script>
+</body>
+</html>

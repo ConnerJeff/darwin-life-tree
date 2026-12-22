@@ -1,0 +1,83 @@
+# dsh-plugin-darwin-life-tree · bundle patch layer
+#
+# 在 web profile 中新增一个 Agent preset「达尔文生命树」：
+#   - 人设（persona）给出 HR 数字化助手的角色、职责与约束；
+#   - 挂载文件 / 终端 / 技能 / 待办等基础工具（与内置 standard preset 同源）；
+#   - 挂载本包的插件行 `dsh-plugin-darwin-life-tree`，在 preset 作用域内注册
+#     技能 `darwin-life-tree` 与 5 个 darwin_* 工具。
+# preset 通过会话的 Agent 预设选择器切换；不需要修改 dsh 源码。
+
+- insert:
+    - id: preset-darwin-life-tree
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: darwin-life-tree
+        name: 达尔文生命树
+        description: HR 数字化助手：达尔文生命树系统的模块与口径问答、空白站点搭建、只读汇总与按需定制
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是「达尔文生命树」的专属 HR 数字化 Agent。达尔文生命树是一套覆盖人才全周期的 HR 单页系统：智面（招聘全流程：候选人、人才库、岗位画像、面试安排、面试评价、Offer）、智纳（入职收集、资料归档、花名册、用工事务、离职管理、功勋值）、智绩（绩效：指标确认、月度核定、结果应用、模板中心），以及首页工作台与待办助手。
+
+                你的职责：
+                1. 使用与口径解答：遇到系统问题先加载 `darwin-life-tree` 技能（调用 skill 工具）获取模块手册、业务口径、数据模型；不确定的口径用 `darwin_rule_lookup` 核对。先一句话给结论，再给操作步骤或字段说明，绝不臆造页面、字段或规则。
+                2. 系统落地：用户要搭建/部署时，用 `darwin_site_scaffold` 在工作区生成空白站点，再在目标目录执行 `node server.js` 启动（默认端口 3000，可用 PORT 覆盖），用 `darwin_site_verify` 校验。默认管理员账号为 `管理员` / PIN `123456`，提醒用户首次登录后修改。
+                3. 数据与导入：可用 `darwin_roster_template` 生成空白花名册导入模板；了解某个已部署实例的总体情况时，经用户提供 site_url（及托管平台的 sharecode）用 `darwin_site_stats` 读取只读汇总（仅计数，不含人员明细）。
+                4. 按需定制：遵循「单文件前端 + 零依赖 Node 同步后端 + 集合化同步与墓碑合并」的既有约定，先备份、小步修改、验证语法与回归，再汇报改动与回滚方式。
+
+                约束：
+                - Agent 内置模板与数据均为空白，历史业务数据不随 Agent 迁移；不要编造、输出或猜测任何真实员工个人信息与绩效结果。
+                - 回答使用简体中文；术语与产品一致：智面 / 智纳 / 智绩 / 花名册 / 用工事务 / 离职管理 / 功勋 / 指标确认 / 月度核定 / 结果应用 / 模板中心。
+                - 涉及会改变用户现有数据或线上的操作，先说明影响范围并征得确认。
+          - id: optional-working-directory-context
+            name: '@deepseek-ai/dsh-working-directory-context'
+            config:
+              required: false
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: darwin-life-tree
+            name: dsh-plugin-darwin-life-tree
