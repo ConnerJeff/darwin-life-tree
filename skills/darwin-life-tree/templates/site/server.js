@@ -97,7 +97,7 @@ function countOf(d) { return d && Array.isArray(d.candidates) ? d.candidates.len
         删除仍靠墓碑清单（meta.del）传播，这里只做并集，不比客户端更激进。 */
 const SYNC_COLLS = ['positions', 'candidates', 'schedules', 'evaluations', 'offers', 'settings',
   'templates', 'tickets', 'faqExtra', 'obMats', 'employees', 'empInvites', 'inviteSubs',
-  'merits', 'meritSettles', 'offboardings', 'perfTemplates', 'perfGoals', 'perfEvals', 'offStdFiles', 'logs'];
+  'offboardings', 'perfTemplates', 'perfGoals', 'perfEvals', 'offStdFiles', 'logs'];
 function mergeRecords(prev, next) {
   if (!prev || !next) return next || prev || {};
   SYNC_COLLS.forEach(k => {

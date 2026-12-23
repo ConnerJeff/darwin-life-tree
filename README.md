@@ -29,7 +29,7 @@
 dsh plugin --profile web add ./dsh-plugin-darwin-life-tree
 
 # 方式二：安装打包产物
-dsh plugin --profile web add ./dsh-plugin-darwin-life-tree-0.1.0.tgz
+dsh plugin --profile web add ./dsh-plugin-darwin-life-tree-0.1.1.tgz
 
 # 验证组合层与预设行已生效
 dsh --profile web --dump-config | grep -n "dsh-plugin-darwin-life-tree"

@@ -24,8 +24,6 @@
 | `perfTemplates` | 绩效模板 | `id (pt:goal / pt:eval / pt:x<uid>), kind (goal/eval/extra), name, dataUrl, title` |
 | `perfGoals` | 绩效指标确认 | `id, cycle (YYYY-MM), empId, dept, items[], status, source, 存档时间` |
 | `perfEvals` | 绩效月度核定 | `id, cycle, empId, dept, items[], score, grade, status, source, itemsScored` |
-| `merits` | 功勋记录 | `id (mp_YYYYMM_工号), empId, cycle, points, manualEdit, reason` |
-| `meritSettles` | 功勋结算 | `id, year, ...` |
 | `empInvites` | 扫码填写邀请 | `id, token, name, phone, status, expAt` |
 | `inviteSubs` | 扫码提交 | `id, token, data, at` |
 | `templates` / `tickets` / `faqExtra` | 问答与消息模板 | 略 |

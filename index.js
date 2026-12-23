@@ -28,7 +28,7 @@ const REF_DIR = path.join(SKILL_DIR, 'references')
 const SITE_TPL = path.join(SKILL_DIR, 'templates', 'site')
 
 const REQUIRED_SITE_FILES = ['index.html', 'invite.html', 'server.js', 'package.json', 'assets']
-const SKILL_DESCRIPTION = '达尔文生命树 HR 全流程系统（智面招聘、智纳入职/花名册/用工事务/离职/功勋、智绩绩效）的使用与业务口径手册，含部署、数据模型、二次开发规范与干净版站点模板。用户询问系统模块、规则口径、部署运行、定制排障时使用。'
+const SKILL_DESCRIPTION = '达尔文生命树 HR 全流程系统（智面招聘、智纳入职/花名册/用工事务/离职、智绩绩效）的使用与业务口径手册，含部署、数据模型、二次开发规范与干净版站点模板。用户询问系统模块、规则口径、部署运行、定制排障时使用。'
 
 /** 花名册导入模板列头：与系统「员工导入模板」的 28 列一一对应（仅姓名必填）。 */
 const ROSTER_COLUMNS = [

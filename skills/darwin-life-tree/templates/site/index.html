@@ -3324,249 +3324,7 @@ body.no-empno .stf-table col.cs-no,body.no-empno .obs-mtable col.om-no,body.no-e
 .ob-main[open]>summary{border-bottom:1px solid var(--line-2)}
 .ob-main-body{padding:2px 11px 12px}
 .ob-main-body .row{margin-top:10px}</style>
-<style id="meritStyle">
-/* ================= 功勋值记录 · 样式 ================= */
-.mt-bar{padding:10px 12px}
-.mt-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.mt-tools select{flex:0 0 auto;width:auto;min-width:104px;max-width:150px}
-.mt-seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--iv-045);gap:2px}
-.mt-seg-i{display:inline-flex;align-items:center;gap:6px;border:none;background:transparent;color:var(--muted);
-  font-size:12px;font-weight:700;padding:6px 11px;border-radius:9px;cursor:pointer;transition:background .18s,color .18s}
-.mt-seg-i .i{width:14px;height:14px}
-.mt-seg-i:hover{color:var(--ink)}
-.mt-seg-i.on{background:var(--wv-980);color:var(--ink);box-shadow:0 2px 8px -4px var(--xs-350),inset 0 0 0 1px var(--is-050)}
-.mt-search{display:flex;align-items:center;gap:7px;flex:1 1 200px;min-width:170px;max-width:300px;
-  padding:0 10px;height:34px;border-radius:11px;background:var(--iv-045);border:1px solid var(--line-2)}
-.mt-search .i{width:15px;height:15px;color:var(--faint);flex-shrink:0}
-.mt-search input{border:none;background:transparent;outline:none;width:100%;font-size:12.5px;color:var(--ink)}
-/* 卡片网格 */
-.mt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:12px;margin-top:14px}
-.mt-grid-rec{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.mt-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:14px 15px;border-radius:18px;
-  background:var(--wv-100);border:1px solid var(--line-2);box-shadow:0 8px 24px -20px var(--xs-350);
-  transition:transform .2s,box-shadow .2s,border-color .2s}
-.mt-card:hover{transform:translateY(-2px);box-shadow:0 16px 32px -24px var(--xs-450);border-color:var(--is-100)}
-.mt-card-h{display:flex;align-items:center;gap:10px}
-.mt-ava{width:34px;height:34px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;
-  font-size:14px;font-weight:800;color:#fff;background:linear-gradient(145deg,hsl(252,92%,72%),hsl(244,76%,56%))}
-.mt-name{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);line-height:1.3}
-.mt-name b{font-weight:750}
-.mt-sub{font-size:11.5px;color:var(--faint);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mt-score{font-size:23px;font-weight:800;color:var(--accent);letter-spacing:-.02em;line-height:1}
-.mt-score span{font-size:10.5px;font-weight:700;margin-left:2px;color:var(--faint)}
-.mt-score.on-void{color:var(--faint);text-decoration:line-through}
-.mt-scorebox{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex-shrink:0}
-.mt-score-sub{font-size:9.5px;color:var(--faint);white-space:nowrap;line-height:1.3}
-.mt-total-s{font-size:10.5px;color:var(--faint);margin-top:4px;line-height:1.45}
-.mt-ytabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.mt-ytab{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:68px;padding:7px 10px;border-radius:11px;border:1px solid var(--line-2);background:var(--wv-100);cursor:pointer;transition:.18s}
-.mt-ytab b{font-size:12px;font-weight:750;color:var(--ink)}
-.mt-ytab i{font-size:11px;font-style:normal;font-weight:700;color:var(--accent)}
-.mt-ytab s{font-size:9.5px;color:var(--faint);text-decoration:none}
-.mt-ytab:hover{border-color:var(--is-100)}
-.mt-ytab.on{background:var(--wv-980);border-color:var(--is-100);box-shadow:0 2px 10px -6px var(--xs-350)}
-.mt-ytab.void i{color:var(--bad)}
-.mt-monthbars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;padding:8px 10px 4px;border-radius:12px;background:var(--wv-100);border:1px solid var(--line-2);margin-top:6px}
-.mt-mb{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-.mt-mb-v{font-size:9px;color:var(--faint);line-height:1}
-.mt-mb-bar{display:flex;align-items:flex-end;justify-content:center;width:100%;height:58px}
-.mt-mb-bar i{display:block;width:68%;max-width:22px;border-radius:5px 5px 2px 2px;background:hsl(244,76%,56%);opacity:.82}
-.mt-mb.zero .mt-mb-bar i{background:var(--line-2);opacity:1}
-.mt-mb s{font-size:9px;color:var(--faint);text-decoration:none;line-height:1}
-.mt-mb.now .mt-mb-v{color:var(--accent);font-weight:750}
 
-.mt-parts{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.mt-part{padding:5px 3px;border-radius:9px;background:var(--iv-045);text-align:center}
-.mt-part i{display:block;font-size:9.5px;color:var(--faint);font-style:normal;line-height:1.35;letter-spacing:-.2px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mt-part b{display:block;font-size:12.5px;font-weight:750;color:var(--ink);margin-top:1px}
-.mt-part.zero b{color:var(--faint);font-weight:600}
-
-.mt-bar-wrap{display:flex;flex-direction:column;gap:5px}
-.mt-bar-l{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--faint)}
-.mt-bar-l b{color:var(--accent);font-weight:750}
-.mt-n{white-space:nowrap;flex-shrink:0}
-.mt-prog{height:5px;border-radius:99px;background:var(--iv-045);overflow:hidden}
-.mt-prog i{display:block;height:100%;border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1)}
-
-.mt-card-f{display:flex;gap:6px;align-items:center;padding-top:9px;border-top:1px solid var(--line-2)}
-.mt-card-f .btn{flex:0 0 auto}
-/* 记录卡 */
-.mt-ic{width:34px;height:34px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;color:hsl(244,76%,56%);background:hsla(244,76%,56%,.12)}
-.mt-ic .i{width:17px;height:17px}
-.mt-ic.sm{width:26px;height:26px;border-radius:9px}
-.mt-ic.sm .i{width:14px;height:14px}
-.mt-ic.perf{color:hsl(244,76%,56%);background:hsla(244,76%,56%,.12)}
-.mt-ic.value{color:hsl(38,88%,38%);background:hsla(38,88%,38%,.13)}
-.mt-ic.biz{color:hsl(163,84%,30%);background:hsla(163,84%,30%,.13)}
-.mt-ic.special{color:hsl(271,55%,54%);background:hsla(271,55%,54%,.13)}
-.mt-ic.mile{color:hsl(43,89%,36%);background:hsla(43,89%,36%,.14)}
-.mt-ic.bad{color:hsl(0,62%,55%);background:hsla(0,62%,55%,.13)}
-
-.mt-rec-t{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);line-height:1.3;flex-wrap:wrap}
-.mt-rec-t b{font-weight:750}
-.mt-rec-score{font-size:19px;font-weight:800;color:var(--accent);line-height:1;white-space:nowrap}
-.mt-rec-score span{font-size:10px;font-weight:700;margin-left:1px;color:var(--faint)}
-.mt-rec-score.zero{color:var(--faint)}
-.mt-rec-score.bad{font-size:13px;color:var(--bad)}
-.mt-rec-title{font-size:12.8px;font-weight:650;color:var(--ink);line-height:1.5}
-.mt-rec-desc{font-size:11.5px;color:var(--muted);line-height:1.55}
-.mt-thumbs{display:flex;gap:5px;align-items:center}
-.mt-thumb{width:46px;height:46px;border-radius:9px;overflow:hidden;background:var(--iv-045);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.mt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.mt-thumb.more{font-size:11px;font-weight:750;color:var(--muted)}
-.mt-rec-f{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-top:9px;border-top:1px solid var(--line-2)}
-.mt-meta{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--faint)}
-.mt-meta .i{width:12px;height:12px}
-.mt-rec-acts{margin-left:auto;display:flex;gap:5px}
-.mt-card.mt-off{opacity:.72}
-.mt-card.mt-void{border-color:hsla(0,62%,55%,.35)}
-/* 标签 */
-.mt-tag{display:inline-flex;align-items:center;font-size:10px;font-weight:750;font-style:normal;
-  padding:2px 7px;border-radius:7px;white-space:nowrap;line-height:1.5}
-.mt-tag.soft{background:var(--iv-045);color:var(--muted)}
-.mt-tag.warn{background:hsla(38,88%,38%,.14);color:hsl(38,90%,32%)}
-.mt-tag.bad{background:hsla(0,62%,55%,.14);color:hsl(0,62%,50%)}
-.mt-tag.gray{background:var(--iv-045);color:var(--faint)}
-.mt-tag.blue{background:hsla(222,82%,56%,.14);color:hsl(222,82%,52%)}
-.mt-tag.violet{background:hsla(271,55%,54%,.14);color:hsl(271,55%,48%)}
-.mt-tag.green{background:hsla(163,84%,30%,.14);color:hsl(163,84%,26%)}
-.mt-tag.gold{background:hsla(43,89%,36%,.16);color:hsl(43,89%,31%)}
-.mt-tag.red{background:hsla(0,62%,55%,.14);color:hsl(0,62%,50%)}
-/* 上传区 */
-.mt-drop{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;margin-top:6px;
-  border:1.5px dashed var(--line);border-radius:13px;color:var(--muted);font-size:12px;cursor:pointer;
-  background:var(--iv-045);transition:border-color .18s,color .18s,background .18s}
-.mt-drop:hover{border-color:var(--accent);color:var(--accent);background:var(--wv-100)}
-.mt-drop .i{width:17px;height:17px}
-.mt-files{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.mt-f{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:11px;background:var(--iv-045)}
-.mt-f-thumb{width:34px;height:34px;border-radius:8px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--wv-100);color:var(--muted)}
-.mt-f-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.mt-f-thumb .i{width:15px;height:15px}
-.mt-f-n{font-size:12px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mt-f-s{font-size:10.5px;color:var(--faint);margin-top:1px}
-.mt-up{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:11.5px;color:var(--accent)}
-.mt-up .i{width:14px;height:14px;animation:mtSpin 1s linear infinite}
-@keyframes mtSpin{to{transform:rotate(360deg)}}
-.ef-rule{margin-top:10px;padding:9px 11px;border-radius:11px;background:var(--iv-045);
-  font-size:11.5px;line-height:1.65;color:var(--muted);border-left:2.5px solid var(--accent)}
-/* 员工明细抽屉 */
-.mt-total{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;
-  background:linear-gradient(135deg,hsla(252,92%,64%,.10),hsla(252,92%,64%,.03));border:1px solid var(--is-100)}
-.mt-total-l{font-size:11px;color:var(--faint)}
-.mt-total-n{font-size:30px;font-weight:800;color:var(--accent);line-height:1.15;letter-spacing:-.02em}
-.mt-total-n span{font-size:12px;margin-left:3px;color:var(--faint)}
-.mt-total.on-void .mt-total-n{color:var(--faint);text-decoration:line-through}
-.mt-total-parts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;flex:1 1 260px;min-width:0}
-.mt-total-parts div{text-align:center;padding:5px 2px;border-radius:9px;background:var(--wv-100)}
-.mt-total-parts i{display:block;font-size:9.5px;font-style:normal;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mt-total-parts b{display:block;font-size:12.5px;font-weight:750;color:var(--ink)}
-.mt-elig{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line-2);background:var(--wv-100)}
-.mt-elig-h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:720;color:var(--ink)}
-.mt-elig-h .i{width:15px;height:15px;color:var(--accent)}
-.mt-elig-h b{margin-left:auto;font-size:12px;padding:2px 9px;border-radius:8px}
-.mt-elig-h b.ok{color:hsl(163,84%,26%);background:hsla(163,84%,30%,.14)}
-.mt-elig-h b.bad{color:hsl(0,62%,50%);background:hsla(0,62%,55%,.14)}
-.mt-elig-i{display:flex;align-items:center;gap:8px;font-size:11.8px;padding:4px 0;border-top:1px dashed var(--line-2)}
-.mt-elig-i:first-of-type{margin-top:8px}
-.mt-elig-i .t{color:var(--muted);flex:1;min-width:0}
-.mt-elig-i b{font-weight:650;color:var(--ink);font-size:11.5px;white-space:nowrap}
-.mt-elig-i .ok{color:hsl(163,84%,26%);font-weight:800}
-.mt-elig-i .bad{color:hsl(0,62%,50%);font-weight:800}
-.mt-prof-h{display:flex;align-items:center;gap:7px;margin:16px 0 8px;font-size:12.5px;font-weight:720;color:var(--ink)}
-.mt-prof-h .i{width:15px;height:15px;color:var(--accent)}
-.mt-prof-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;cursor:pointer;
-  transition:background .16s;border:1px solid transparent}
-.mt-prof-row:hover{background:var(--iv-045);border-color:var(--line-2)}
-.mt-prof-row.off{opacity:.62}
-.mt-prof-t{font-size:12.3px;font-weight:650;color:var(--ink)}
-.mt-prof-s{font-size:10.8px;color:var(--faint);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mt-prof-r{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
-.mt-prof-r b{font-size:12.5px;font-weight:800;color:var(--accent)}
-/* 详情 */
-.mt-det-h{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--iv-045)}
-.mt-det-score{font-size:26px;font-weight:800;color:var(--accent);line-height:1;white-space:nowrap}
-.mt-det-score span{font-size:11px;margin-left:2px;color:var(--faint)}
-.mt-det-score.bad{font-size:14px;color:var(--bad)}
-.mt-det-t{font-size:13.5px;font-weight:720;color:var(--ink);line-height:1.4}
-.mt-det-desc{margin-top:12px;font-size:12.5px;line-height:1.75;color:var(--muted);white-space:pre-wrap}
-.mt-det-kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px}
-.mt-det-kv div{display:flex;align-items:baseline;gap:8px;font-size:11.8px;border-bottom:1px dashed var(--line-2);padding-bottom:5px}
-.mt-det-kv span{color:var(--faint);flex-shrink:0}
-.mt-det-kv b{color:var(--ink);font-weight:650;overflow:hidden;text-overflow:ellipsis}
-.mt-det-sec{display:flex;align-items:baseline;gap:7px;margin:16px 0 8px;font-size:12.5px;font-weight:720;color:var(--ink)}
-.mt-det-sec .i{width:15px;height:15px;color:var(--accent)}
-.mt-det-sec .mut{font-weight:500;font-size:11px}
-.mt-det-files{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mt-df{display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:12px;text-decoration:none;
-  background:var(--iv-045);border:1px solid var(--line-2);color:var(--muted);font-size:11px;
-  align-items:center;justify-content:center;text-align:center;transition:border-color .16s,color .16s}
-.mt-df:hover{border-color:var(--accent);color:var(--accent)}
-.mt-df img{width:100%;height:88px;object-fit:cover;border-radius:8px;display:block}
-.mt-df span{line-height:1.5;word-break:break-all;font-size:10.5px}
-.mt-df span i{font-style:normal;color:var(--faint);font-size:10px}
-.mt-df .i{width:22px;height:22px}
-.mt-df.wide{grid-column:1/-1}
-.mt-df.wide video,.mt-df.wide audio{width:100%;border-radius:9px;display:block;background:hsl(0,0%,6%);max-height:260px}
-.mt-det-empty{padding:18px;text-align:center;font-size:11.8px;color:var(--faint);
-  border:1.5px dashed var(--line);border-radius:12px}
-.mt-det-empty .i{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
-/* 时间线 */
-.mt-timeline{position:relative;padding-left:16px}
-.mt-timeline::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1.5px;background:var(--line-2)}
-.mt-tl-i{position:relative;padding:5px 0}
-.mt-tl-i .dot{position:absolute;left:-16px;top:9px;width:8px;height:8px;border-radius:99px;background:var(--faint);
-  box-shadow:0 0 0 3px var(--wv-980)}
-.mt-tl-i .dot.blue{background:hsl(222,82%,52%)}
-.mt-tl-i .dot.violet{background:hsl(271,55%,54%)}
-.mt-tl-i .dot.green{background:hsl(163,84%,30%)}
-.mt-tl-i .dot.gold{background:hsl(43,89%,36%)}
-.mt-tl-i .dot.red{background:hsl(0,62%,55%)}
-.mt-tl-t{font-size:12px;font-weight:680;color:var(--ink)}
-.mt-tl-t .mut{font-weight:500;font-size:10.8px;margin-left:6px}
-.mt-tl-n{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.6}
-/* 三级累计（个人 / 年度 / 月度）+ 年度清算 */
-.mt-exp{flex:0 0 auto;width:132px;min-width:0;height:30px;padding:0 26px 0 10px;border-radius:10px;font-size:12px;
-  font-weight:600;color:var(--muted);background-color:var(--wv-100);border:1px solid var(--line-2);
-  cursor:pointer;outline:none;-webkit-appearance:none;appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
-  background-position:calc(100% - 14px) 12px,calc(100% - 9px) 12px;
-  background-size:5px 5px,5px 5px;background-repeat:no-repeat}
-.mt-exp:hover{color:var(--ink);border-color:var(--is-100)}
-.mt-3sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.mt-3sum>div{padding:8px 10px;border-radius:12px;background:var(--wv-100);border:1px solid var(--line-2);min-width:0}
-.mt-3sum s{display:block;font-size:9.5px;color:var(--faint);text-decoration:none;line-height:1.35;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mt-3sum b{display:block;font-size:17px;font-weight:800;color:var(--accent);line-height:1.25;letter-spacing:-.01em}
-.mt-3sum small{display:block;font-size:9px;color:var(--faint);line-height:1.3;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-.mt-mgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px}
-.mt-mcell{padding:6px 4px;border-radius:11px;background:var(--wv-100);border:1px solid var(--line-2);
-  text-align:center;min-width:0;transition:border-color .18s,background .18s}
-.mt-mcell s{display:block;font-size:9px;color:var(--faint);text-decoration:none;line-height:1.25}
-.mt-mcell b{display:block;font-size:13px;font-weight:780;color:var(--ink);line-height:1.3}
-.mt-mcell i{display:block;font-size:8.5px;font-style:normal;color:var(--faint);line-height:1.25;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mt-mcell.zero b{color:var(--faint);font-weight:600}
-.mt-mcell.now{border-color:var(--accent);background:hsla(244,76%,56%,.07)}
-.mt-mcell.now s,.mt-mcell.now i{color:var(--accent)}
-
-.mt-ytab b em{font-style:normal;font-size:8px;font-weight:700;color:hsl(163,84%,30%);
-  margin-left:2px;vertical-align:top}
-
-.mt-settle{margin-top:14px;padding:12px 14px}
-.mt-srow{display:grid;grid-template-columns:66px 76px 92px minmax(0,1fr) 76px;gap:8px;align-items:center;
-  padding:7px 2px;border-bottom:1px solid var(--line-2);font-size:12px;color:var(--ink)}
-.mt-srow:last-of-type{border-bottom:0}
-.mt-srow.h{font-size:10.5px;color:var(--muted);padding-bottom:5px}
-.mt-srow .mt-s-t b{color:var(--accent);font-weight:780}
-.mt-srow .mt-s-st{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.mt-srow .mt-s-meta{font-size:10px;color:var(--faint);white-space:nowrap}
-.mt-srow .mt-s-act{display:flex;justify-content:flex-end}
-.mt-elig-h b{margin-left:auto}
-.mt-elig-h{flex-wrap:wrap}</style>
 <!-- OFF_CSS_START -->
 <style id="offFxStyle">
 /* ============================================================
@@ -5526,11 +5284,10 @@ const NAV_META={
   staff:["花名册","智纳 · 员工档案 · 敏感信息按角色脱敏 · 导出"],
   timing:["用工事务","智纳 · 试用期与转正倒计时 · 实习期剩余 · 合同到期提醒"],
   offboard:["离职","智纳 · 离职类型 · 资料交接 · 结算确认 · 离职证明 · 权限移除"],
-  merit:["功勋值","智纳 · 个人 / 年度 / 月度累计 · 一年一清算 · 历史数据保留"],
   perf:["工作台","智绩 · 绩效考核总览 · 两条时间轴 · 我的待处理"],
   perfGoals:["指标确认","智绩 · 月初确认指标 · 员工电子签 · HRD 复核 · CEO 登记 · SSC 存档"],
   perfReviews:["月度核定","智绩 · 月末按指标确认表核定 · HRD 复核 · CEO 登记 · SSC 存档"],
-  perfApply:["结果应用","智绩 · 等级分布 · 淘汰预警 · PIP · 功勋值联动"],
+  perfApply:["结果应用","智绩 · 等级分布 · 淘汰预警 · PIP"],
   perfTpl:["模板中心","智绩 · 标准模板下载 · HRD 上传替换"],
   report:["数据看板","多维交叉分析与数据导出"],
   qna:["使用问答","操作指南自动答疑 · 未解决的问题转交管理员"]
@@ -5539,11 +5296,11 @@ const NAV_META={
    两个板块点开在侧栏旁唤出子菜单，子项仍是原来的 tab，所有跳转逻辑（go/hash）不变。 */
 const NAV_GROUPS=[
   {k:"hire",name:"智面",desc:"招聘全流程",tabs:["cands","talent","pos","sched","eval","offer"]},
-  {k:"emp",name:"智纳",desc:"入职 · 档案 · 用工 · 离职 · 功勋",tabs:["onboard","mats","staff","timing","offboard","merit"]},
+  {k:"emp",name:"智纳",desc:"入职 · 档案 · 用工 · 离职",tabs:["onboard","mats","staff","timing","offboard"]},
   {k:"perf",name:"智绩",desc:"绩效 · 指标 · 核定 · 应用 · 模板",tabs:["perf","perfGoals","perfReviews","perfApply","perfTpl"]}
 ];
 const TAB_ICON={dash:"dash",cands:"users",talent:"library",pos:"pos",sched:"cal",eval:"eval",offer:"file",
-  onboard:"check",mats:"doc",staff:"users",timing:"clock",offboard:"arrow",merit:"medal",perf:"target",perfGoals:"file",perfReviews:"eval",perfApply:"chart",perfTpl:"doc",report:"chart",qna:"head"};
+  onboard:"check",mats:"doc",staff:"users",timing:"clock",offboard:"arrow",perf:"target",perfGoals:"file",perfReviews:"eval",perfApply:"chart",perfTpl:"doc",report:"chart",qna:"head"};
 function navGroupOf(tab){for(const g of NAV_GROUPS){if(g.tabs.indexOf(tab)>=0)return g.k}return ""}
 function navGroupDef(k){return NAV_GROUPS.filter(g=>g.k===k)[0]||null}
 function greet(){const h=new Date().getHours();return h<6?"夜深了":h<11?"早上好":h<14?"中午好":h<18?"下午好":"晚上好"}
@@ -6850,7 +6607,7 @@ function applyModelRegrade(){
 /* ---------- 数据迁移（兼容旧版本数据） ---------- */
 function migrate(){
   if(!DB||typeof DB!=="object")return;
-  ["positions","candidates","schedules","evaluations","templates","offers","tickets","faqExtra","obMats","employees","empInvites","inviteSubs","merits","meritSettles","offboardings","perfTemplates","perfGoals","perfEvals","offStdFiles"].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});
+  ["positions","candidates","schedules","evaluations","templates","offers","tickets","faqExtra","obMats","employees","empInvites","inviteSubs","offboardings","perfTemplates","perfGoals","perfEvals","offStdFiles"].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});
   DB.meta=DB.meta||{created:Date.now()};
   if(!DB.meta.me)DB.meta.me="本地用户";
   if(!DB.meta.workspaceId)DB.meta.workspaceId="ws-"+uid();
@@ -6980,7 +6737,7 @@ function repairFlowData(){
 function repairDB(){
   if(!DB||typeof DB!=="object")return false;
   let changed=false;
-  ["positions","candidates","schedules","evaluations","settings","offers","logs","templates","tickets","faqExtra","obMats","employees","empInvites","inviteSubs","merits","meritSettles","offboardings","perfTemplates","perfGoals","perfEvals","offStdFiles"].forEach(k=>{
+  ["positions","candidates","schedules","evaluations","settings","offers","logs","templates","tickets","faqExtra","obMats","employees","empInvites","inviteSubs","offboardings","perfTemplates","perfGoals","perfEvals","offStdFiles"].forEach(k=>{
     if(!Array.isArray(DB[k])){DB[k]=[];changed=true;return;}
     DB[k].forEach(x=>{if(x&&typeof x==="object"&&!x.id){x.id=uid();changed=true;}});
   });
@@ -7241,8 +6998,6 @@ function navFlyBadges(k){
         .reduce((n,o)=>n+obMatStats(o).miss,0);
       if(miss)set("mats","缺 "+miss);
       const t=staffTodoCount("ct")+staffTodoCount("reg");if(t)set("timing","待办 "+t);
-      const mr=(DB.merits||[]).filter(m=>m&&(m.stage==="declared"||m.stage==="approved")).length;
-      if(mr)set("merit","待办 "+mr);
     }
   }catch(e){}
   return out;
@@ -7331,7 +7086,6 @@ function renderInner(anim){
   else if(curTab==="staff")m.innerHTML=vStaff();
   else if(curTab==="timing")m.innerHTML=vTiming();
   else if(curTab==="offboard")m.innerHTML=vOffboard();
-  else if(curTab==="merit")m.innerHTML=vMerit();
   else if(curTab==="perf"||curTab==="perfGoals"||curTab==="perfReviews"||curTab==="perfApply"||curTab==="perfTpl")m.innerHTML=vPerf();
   else if(curTab==="report")m.innerHTML=vReport();
   else if(curTab==="qna")m.innerHTML=vQna();
@@ -8130,8 +7884,7 @@ function vDash(){
     {tab:"mats",name:"资料归档"},
     {tab:"staff",name:"花名册",n:empsAll.length},
     {tab:"timing",name:"用工事务",n:empTodo,hot:empTodo>0},
-    {tab:"offboard",name:"离职"},
-    {tab:"merit",name:"功勋值"}
+    {tab:"offboard",name:"离职"}
   ]);
   /* 智绩模块卡：HRD / HRBP / SSC（及管理员）可见数据；无权限时展示锁定说明 */
   const ph=perfHomeCard();
@@ -8202,7 +7955,7 @@ function vDash(){
         </div>
         <span class="mc-go">进入 ${ic("arrow")}</span>
       </div>
-      <div class="mc-desc">待入职资料收集与 SSC 复核、花名册与档案、合同与转正提醒、离职交接与功勋值。</div>
+      <div class="mc-desc">待入职资料收集与 SSC 复核、花名册与档案、合同与转正提醒、离职交接。</div>
       <div class="mc-stats">
         <div class="mc-stat"><b>${onDuty}</b><span>在职员工</span></div>
         <div class="mc-stat${obWait?" hot":""}"><b>${obWait}</b><span>待入职</span></div>
@@ -8221,7 +7974,7 @@ function vDash(){
         </div>
         <span class="mc-go">进入 ${ic("arrow")}</span>
       </div>
-      <div class="mc-desc">${ph.locked?"绩效指标确认、月度核定、结果应用与模板中心（仅 HRD / HRBP / SSC 可见）。":"指标确认、月度核定、结果归档与年度汇总，自动联动功勋值与绩效预警。"}</div>
+      <div class="mc-desc">${ph.locked?"绩效指标确认、月度核定、结果应用与模板中心（仅 HRD / HRBP / SSC 可见）。":"指标确认、月度核定、结果归档与年度汇总，自动联动绩效预警与员工档案。"}</div>
       <div class="mc-stats">${perfStats}</div>
       ${ph.locked?`<div class="mc-links"><span class="mc-locknote">${ic("lock")} 当前账号无绩效查看权限</span></div>`:`<div class="mc-links">${perfLinks}</div>`}
     </div>
@@ -17485,8 +17238,6 @@ function mergeRemote(remote,rev){
     DB.employees=remote.employees||[];
     DB.empInvites=remote.empInvites||[];
     DB.inviteSubs=remote.inviteSubs||[];
-    DB.merits=remote.merits||[];
-    DB.meritSettles=remote.meritSettles||[];
     DB.offboardings=remote.offboardings||[];
     DB.perfTemplates=remote.perfTemplates||[];
     DB.perfGoals=remote.perfGoals||[];
@@ -17507,7 +17258,7 @@ function mergeRemote(remote,rev){
   }
   if(DB.meta.fresh)DB.meta.fresh=false;
   let changed=false;
-  ["positions","candidates","schedules","evaluations","offers","logs","templates","tickets","faqExtra","obMats","employees","empInvites","inviteSubs","merits","meritSettles","offboardings","perfTemplates","perfGoals","perfEvals","offStdFiles"].forEach(k=>{if(mergeColl(k,remote[k]))changed=true;});
+  ["positions","candidates","schedules","evaluations","offers","logs","templates","tickets","faqExtra","obMats","employees","empInvites","inviteSubs","offboardings","perfTemplates","perfGoals","perfEvals","offStdFiles"].forEach(k=>{if(mergeColl(k,remote[k]))changed=true;});
   /* settings 特殊处理：accounts 记录逐账号合并，org 名单取并集合并，防止整条覆盖导致名单被清空 */
   if(mergeColl("settings",(remote.settings||[]).filter(x=>x&&x.id!=="accounts"&&x.id!=="org")))changed=true;
   if(mergeOrgRemote((remote.settings||[]).find(x=>x&&x.id==="org")))changed=true;
@@ -17691,8 +17442,8 @@ function exitCatOptions(sel){
   return `<option value="">请选择原因类型</option>`+EXIT_CATS.map(c=>`<option value="${esc(c)}" ${sel===c?"selected":""}>${esc(c)}</option>`).join("");
 }
 /* 智纳权限分层（2026-12-12 定稿）
-   ① 查看：入职收集 / 资料归档 / 花名册 / 用工事务 / 功勋值 —— 所有登录账号都能看全部记录；
-   ② 写操作：提交与复核待入职信息、材料上传与核验、员工资料与合同、转正、功勋值登记与年度清算
+   ① 查看：入职收集 / 资料归档 / 花名册 / 用工事务 —— 所有登录账号都能看全部记录；
+   ② 写操作：提交与复核待入职信息、材料上传与核验、员工资料与合同、转正
       —— 仅管理员 + SSC 专员（ONBOARD_ADMINS）；
    ③ 薪资 / 证件类信息：身份证、银行卡（工资卡）、劳动合同扫描件、社保材料 —— 仅授权账号可见完整值。
    obFullView() 现在是「写操作 + 敏感信息」开关，查看范围统一由 obScope() 放开。 */
@@ -19104,7 +18855,7 @@ function vOffboard() {
       }).join("") + "</div>";
   }
   html += '<div class="mut" style="font-size:11px;padding:0 14px 12px">流程口径：四项都确认后才出现「结束离职流程」。' +
-    "点结束后自动写员工档案：状态改「已离职」、落离职日期与离职类型，功勋值历史按离职后 2 年保留；" +
+    "点结束后自动写员工档案：状态改「已离职」、落离职日期与离职类型；" +
     "若发现确认有误，可在详情里「撤销确认」或「撤回结束」。" +
     (canDo ? "" : "考勤薪资结算确认表属薪资资料，仅 HRD / HRBP / SSC 岗位可打开原件。") + "</div>";
   html += "</div>";
@@ -19577,7 +19328,6 @@ function offTodoCount() {
    负责 HRBP：按员工所属部门自动归属（部门 → HRBP 映射由 HRD 在「HRBP 名单与部门分工」维护；
              名单可手动新增 / 删除，其余部门默认由 HRD 暂时代管）。
    联动：
-     - 结果生效（CEO 线下审核登记）→ 自动写功勋值（S 40 / A 20 / 低于 A 0；HRD 可人工微调）；
      - 连续 2 个月 C/D → 员工档案「淘汰预警」；C/D 当月 → PIP（3 个工作日面谈 / 5 个工作日签 PIP）；
      - 连续 3 个月 S → 核心人才储备池；
      - 花名册姓名旁显示等级 / 预警 / PIP / 核心标签，员工档案新增「绩效档案」卡，用工事务新增预警面板。
@@ -20080,10 +19830,10 @@ function perfTplExtraDel(id) {
 /* ---------- 视图：智绩（左侧「智绩」分组唤出子菜单，五个子版块各为独立 tab，地址栏可直达） ---------- */
 var PERF_TABS = [["perf", "overview", "工作台", "dash"], ["perfGoals", "goals", "指标确认", "file"], ["perfReviews", "reviews", "月度核定", "eval"], ["perfApply", "apply", "结果应用", "chart"], ["perfTpl", "tpl", "模板中心", "doc"]];
 var PERF_HEAD = {
-  overview: ["智绩 · 绩效考核", "依据《<b>炽光时代（深圳）科技有限公司绩效考核管理制度 V1.0</b>》：以月为周期，月初确认指标 → 月末核定 → HRD 复核 → CEO 审核（线下）→ 打印签字交 SSC 存档。统一权重（部门目标 20% / 个人成果 40% / 过程管理 40%）直接得出最终绩效，触发红线直接清零；结果自动联动 <b>智纳</b>（PIP / 淘汰预警 / 核心人才）与 <b>功勋值</b>（S 40 / A 20 / 低于 A 0，可人工微调）。"],
+  overview: ["智绩 · 绩效考核", "依据《<b>炽光时代（深圳）科技有限公司绩效考核管理制度 V1.0</b>》：以月为周期，月初确认指标 → 月末核定 → HRD 复核 → CEO 审核（线下）→ 打印签字交 SSC 存档。统一权重（部门目标 20% / 个人成果 40% / 过程管理 40%）直接得出最终绩效，触发红线直接清零；结果自动联动 <b>智纳</b>（PIP / 淘汰预警 / 核心人才）。"],
   goals: ["智绩 · 指标确认", "月初由负责 HRBP 直接<b>上传已按标准模板填写的《绩效指标确认表》（Excel）</b>，系统自动解析生成指标确认页（保留「修改」可微调后提交）→ 员工电子签名确认 → HRD 复核（可退回）→ CEO 审核（线下）→ 打印签字交 SSC 存档。截止：每月 5 日前；逾期未提交自动进入待办助手预警。"],
   reviews: ["智绩 · 月度核定", "月末按月初已确认的指标表逐项核定完成度与得分率，系统按记录分区权重自动算分 → HRD 复核（可退回）→ CEO 审核（线下）→ HRD 登记 → 打印签字交 SSC 存档。截止：次月 10 日前；逾期未完成自动进入待办助手预警。"],
-  apply: ["智绩 · 结果应用", "结果按月留存、按年自动汇总：月度可切换月份查看并导出 CSV（等级 / 系数 / 发放比例 / 功勋值），年度自动归集各月人数、平均分、等级分布与个人轨迹；生效结果自动回写智纳员工档案并同步绩效功勋值（S 40 / A 20 / 低于 A 0，HRD 可人工调整）。连续 2 个月 C / D 触发淘汰预警与 PIP，连续 3 个月 S 进入核心人才储备池。"],
+  apply: ["智绩 · 结果应用", "结果按月留存、按年自动汇总：月度可切换月份查看并导出 CSV（等级 / 系数 / 发放比例），年度自动归集各月人数、平均分、等级分布与个人轨迹；生效结果自动回写智纳员工档案。连续 2 个月 C / D 触发淘汰预警与 PIP，连续 3 个月 S 进入核心人才储备池。"],
   tpl: ["智绩 · 模板中心", "优先使用 HRD 维护的两份标准模板（绩效指标确认表 / 月度绩效核定表）；HRBP 下载模板线下填写后，直接在「指标确认」页上传 Excel 即可自动生成指标确认页；模板上传替换仅 HRD 可操作并自动留痕。"]
 };
 function perfViewOfTab(tab) { for (var i = 0; i < PERF_TABS.length; i++) if (PERF_TABS[i][0] === tab) return PERF_TABS[i][1]; return ""; }
@@ -20170,7 +19920,7 @@ function perfOverviewHTML(cy) {
     ${perfTlHTML("B · " + perfEsc(perfCycleLabel(cy)) + " 月度核定", `按月初指标确认表逐项核定 · 制度要求次月 ${perfDate(perfReviewDeadline(cy))} 前完成评定 / 审批 / 公示${reviewOpen ? "" : " · 本周期尚未结束（" + perfDate(cyEnd) + " 后开放）"}`, perfReviewDeadline(cy), [
     { t: "HRBP 提交核定", n: vStarted + " / " + n, d: reviewOpen ? "逐项填写实际完成与完成度" : "月末后开放", state: reviewOpen && n > 0 && vStarted >= n ? "done" : (reviewOpen ? "now" : "todo") },
     { t: "HRD 复核（可退回）", n: (vHr + vCeo) + " / " + vStarted, d: vSub ? "待复核 " + vSub : "无待复核", state: vStarted > 0 && vHr + vCeo >= vStarted ? "done" : (vSub ? "now" : "todo") },
-    { t: "CEO 审核（线下）+ 结果生效", n: vCeo + " / " + Math.max(vStarted, 1), d: vHr ? "待登记 " + vHr : "生效后自动联动功勋值 / 智纳", state: vStarted > 0 && vCeo >= vStarted ? "done" : (vHr ? "now" : "todo") },
+    { t: "CEO 审核（线下）+ 结果生效", n: vCeo + " / " + Math.max(vStarted, 1), d: vHr ? "待登记 " + vHr : "生效后自动联动智纳", state: vStarted > 0 && vCeo >= vStarted ? "done" : (vHr ? "now" : "todo") },
     { t: "打印签字 · SSC 存档", n: vArc + " / " + Math.max(vStarted, 1), d: vCeo - vArc > 0 ? "待存档 " + (vCeo - vArc) : "—", state: vStarted > 0 && vArc >= vStarted ? "done" : (vCeo > vArc ? "now" : "todo") }
   ])}
   </div>`;
@@ -20589,7 +20339,7 @@ function perfReviewsHTML(cy) {
   var listAll = perfEligibleScoped(cy);
   var list = PERF_DEPT_FILTER ? listAll.filter(perfDeptMatch) : listAll;
   var reviewOpen = Date.now() > perfEndTs(cy);
-  var html = `<div class="pf-note">${ic("eval")} <div><b>月末绩效核定</b>：按月初已确认的指标表逐项填写「实际完成」与「完成度」，系统自动折算模块得分 → 基础绩效 → 最终得分与等级；HRD 复核通过后由 CEO 线下审核，登记后结果生效并自动联动功勋值与智纳。制度要求次月 <b>${perfEsc(perfDate(perfReviewDeadline(cy)))}</b> 前完成评定、审批、公示。</div></div>`;
+  var html = `<div class="pf-note">${ic("eval")} <div><b>月末绩效核定</b>：按月初已确认的指标表逐项填写「实际完成」与「完成度」，系统自动折算模块得分 → 基础绩效 → 最终得分与等级；HRD 复核通过后由 CEO 线下审核，登记后结果生效并自动联动智纳。制度要求次月 <b>${perfEsc(perfDate(perfReviewDeadline(cy)))}</b> 前完成评定、审批、公示。</div></div>`;
   if (!reviewOpen) {
     html += `<div class="pf-lockbar">${ic("clock")} ${perfEsc(perfCycleLabel(cy))} 考核周期尚未结束（${perfEsc(perfDate(perfEndTs(cy)))} 24:00 截止），月末后开放核定。现在可以先完成并确认月初指标表。</div>`;
   }
@@ -20633,11 +20383,11 @@ function perfReviewsHTML(cy) {
       if (editable) acts += `<button class="btn xs" onclick="perfEvalOpen('${e.id}')">${ic("edit")} ${ev.status === "returned" ? "修改重交" : "继续核定"}</button>`;
       else if (ev.status === "submitted" && perfIsHrd()) acts += `<button class="btn xs" onclick="perfEvalOpen('${e.id}')">${ic("check")} 复核</button>`;
       else acts += `<button class="btn xs ghost" onclick="perfEvalOpen('${e.id}')">${ic("doc")} 查看</button>`;
-      if (ev.status === "hr_ok" && perfIsHrd()) acts += `<button class="btn xs ghost" onclick="perfEvalCeoOk('${ev.id}')" title="登记 CEO 已线下审核通过：结果立即生效，自动同步功勋值并写入员工档案">${ic("check")} 登记 CEO 已审</button>`;
+      if (ev.status === "hr_ok" && perfIsHrd()) acts += `<button class="btn xs ghost" onclick="perfEvalCeoOk('${ev.id}')" title="登记 CEO 已线下审核通过：结果立即生效并写入员工档案">${ic("check")} 登记 CEO 已审</button>`;
       if (ev.status === "ceo_ok" && (perfIsSsc() || perfIsHrd())) acts += `<button class="btn xs ghost" onclick="perfEvalArchive('${ev.id}')">${ic("doc")} 确认存档</button>`;
       acts += `<button class="btn xs ghost" title="打印签字表（A4）" onclick="perfPrint('eval','${ev.id}')">${ic("down")} 打印</button>`;
     }
-    var resHtml = showResult && calc ? `<b class="mono">${perfScoreTxt(calc.final)}</b>${calc.final == null ? " " + perfGradeTag(calc.grade) : " · " + perfGradeTag(calc.grade)}<div class="pf-sub">${calc.final == null ? "等级制" : "薪酬系数 " + calc.payCoef} · 功勋 ${perfMeritScoreOf(ev)} 分${perfMeritRecOf(ev) && perfMeritRecOf(ev).manualEdit ? "（已人工调整）" : ""}${(ev.summaryOnly && !ev.itemsScored) ? " · 按汇总表录入" : (ev.scoreOverride != null && !ev.gradeOnly ? " · 按汇总表核定" : "")}</div>` : (ev && calc && ev.status !== "draft" && ev.status !== "returned" ? `<span class="mut">待生效</span>` : '<span class="mut">—</span>');
+    var resHtml = showResult && calc ? `<b class="mono">${perfScoreTxt(calc.final)}</b>${calc.final == null ? " " + perfGradeTag(calc.grade) : " · " + perfGradeTag(calc.grade)}<div class="pf-sub">${calc.final == null ? "等级制" : "薪酬系数 " + calc.payCoef}${(ev.summaryOnly && !ev.itemsScored) ? " · 按汇总表录入" : (ev.scoreOverride != null && !ev.gradeOnly ? " · 按汇总表核定" : "")}</div>` : (ev && calc && ev.status !== "draft" && ev.status !== "returned" ? `<span class="mut">待生效</span>` : '<span class="mut">—</span>');
     var info = ev ? (ev.status === "returned" && ev.hrNote ? `<div class="pf-return" title="${perfEsc(ev.hrNote)}">退回：${perfEsc(ev.hrNote)}</div>` : "") +
       (ev.status === "archived" ? `<div class="mut" style="font-size:11px">${perfEsc(ev.archiveBy || "")} · ${perfEsc(perfDate(ev.archiveAt))}${ev.source === "import" ? " · 按 11 月资料导入（审核已通过 · 最终结果）" : ""}</div>` :
         (ev.submittedBy ? `<div class="mut" style="font-size:11px">${perfEsc(ev.submittedBy)} · ${perfEsc(perfDate(ev.submittedAt))}</div>` : "")) : "";
@@ -20655,13 +20405,7 @@ function perfReviewsHTML(cy) {
 }
 
 /* ---------- 结果应用 ---------- */
-function perfMeritIdFor(cycle, empId) { return "mp_" + String(cycle || "").replace("-", "") + "_" + String(empId || "").replace(/[^a-z0-9]/gi, ""); }
-function perfMeritRecOf(ev) {
-  if (!ev) return null;
-  var mid = ev.meritId || perfMeritIdFor(ev.cycle, ev.empId);
-  return (DB.merits || []).filter(function (m) { return m && (m.id === mid || (m.src === "perf" && m.perfCycle === ev.cycle && m.empId === ev.empId)); })[0] || null;
-}
-function perfMeritScoreOf(ev) { var m = perfMeritRecOf(ev); return m ? perfNum(m.score, 0) : (ev && ev.meritScore != null ? perfNum(ev.meritScore, 0) : 0); }
+
 function perfAppliedEvals(cy) {
   return perfEvals().filter(function (v) {
     return v && (!cy || v.cycle === cy) && (v.status === "ceo_ok" || v.status === "archived") && perfEmpInScope(v.empId);
@@ -20682,24 +20426,23 @@ function perfPayRatioOf(v, c) {
 }
 /* 一行留存结果（月度表 / 年度汇总 / 导出共用同一口径） */
 function perfApplyRow(v) {
-  var c = perfCalcFull(v), m = perfMeritRecOf(v), e = perfLooseEmp(v.empId) || {};
+  var c = perfCalcFull(v), e = perfLooseEmp(v.empId) || {};
   var ru = PERF_GRADE_RULES.filter(function (r) { return r.g === c.grade; })[0] || {};
   return {
     id: v.id, cycle: v.cycle, empId: v.empId, name: v.empName || e.name || "—", dept: v.dept || e.dept || "", posName: v.posName || e.posName || "",
     leader: v.leader || "", base: c.base, final: c.final, grade: c.grade, payCoef: c.payCoef, ratio: perfPayRatioOf(v, c),
-    merit: m ? perfNum(m.score, 0) : 0, hasMerit: !!m, manual: !!(m && m.manualEdit), manualBy: m ? (m.manualBy || "") : "",
     rule: ru.now || "", remark: String(v.remark || "").trim(), gradeOnly: c.final == null, redline: !!c.redline, source: v.source || ""
   };
 }
 function perfExportRows(cycles, dept) {
   dept = String(dept || "").trim();
-  var rows = [["考核月份", "序号", "部门", "姓名", "岗位", "直属领导", "基础得分", "最终得分", "等级", "薪酬系数", "绩效发放比例", "功勋值（分）", "制度应用", "备注"]];
+  var rows = [["考核月份", "序号", "部门", "姓名", "岗位", "直属领导", "基础得分", "最终得分", "等级", "薪酬系数", "绩效发放比例", "制度应用", "备注"]];
   var n = 0;
   (cycles || []).forEach(function (cy) {
     perfAppliedEvals(cy).forEach(function (v) {
       if (dept && perfDeptOf(v) !== dept) return;
       var r = perfApplyRow(v);
-      rows.push([cy, ++n, r.dept, r.name, r.posName, r.leader, perfScoreTxt(r.base), perfScoreTxt(r.final), r.grade, r.payCoef, r.ratio, r.merit,
+      rows.push([cy, ++n, r.dept, r.name, r.posName, r.leader, perfScoreTxt(r.base), perfScoreTxt(r.final), r.grade, r.payCoef, r.ratio,
         (r.rule || "") + (r.gradeOnly ? "（等级制）" : "") + (r.redline ? "（红线清零）" : ""), r.remark]);
     });
   });
@@ -20713,7 +20456,7 @@ function perfExportMonth(cy, dept) {
   if (!evs.length) return toast(perfCycleLabel(cy) + (dept ? " · " + dept : "") + " 暂无已生效的绩效结果可导出");
   var fn = "绩效结果_" + cy + (dept ? "-" + dept.replace(/[\\\/:*?"<>|]/g, "_") : "") + ".csv";
   downloadCSV(perfExportRows([cy], dept), fn);
-  logAction("绩效", "导出月度绩效结果", perfCycleLabel(cy) + (dept ? " · " + dept : ""), "共 " + evs.length + " 人 · CSV（含等级 / 系数 / 发放比例 / 功勋值）");
+  logAction("绩效", "导出月度绩效结果", perfCycleLabel(cy) + (dept ? " · " + dept : ""), "共 " + evs.length + " 人 · CSV（含等级 / 系数 / 发放比例）");
   toast("已导出「" + perfCycleLabel(cy) + (dept ? " · " + dept : "") + "」绩效结果（" + evs.length + " 人）");
 }
 function perfExportYear(year, dept) {
@@ -20736,25 +20479,25 @@ function perfAnnualYears() {
   if (!Object.keys(set).length) set[perfCycleParts(perfCurCycle()).y] = 1;
   return Object.keys(set).map(Number).sort().reverse();
 }
-/* 年度留存与汇总：月度汇总（人数 / 平均分 / 等级分布 / 系数 / 功勋）+ 个人年度轨迹 */
+/* 年度留存与汇总：月度汇总（人数 / 平均分 / 等级分布 / 系数）+ 个人年度轨迹 */
 function perfAnnualHTML(year) {
   var y = Number(year) || perfCycleParts(perfCurCycle()).y;
   var dept = PERF_DEPT_FILTER;
   var months = [];
   for (var i = 1; i <= 12; i++) { var c = y + "-" + perfPad2(i); if (perfAppliedCycles().indexOf(c) >= 0 && (!dept || perfAppliedEvals(c).some(perfDeptMatch))) months.push(c); }
-  var persons = {}, order = [], sumN = 0, sumScore = 0, nScoreAll = 0, distAll = { S: 0, A: 0, B: 0, C: 0, D: 0 }, meritAll = 0;
+  var persons = {}, order = [], sumN = 0, sumScore = 0, nScoreAll = 0, distAll = { S: 0, A: 0, B: 0, C: 0, D: 0 };
   var rowsData = months.map(function (c) {
-    var evs = perfAppliedEvals(c).filter(perfDeptMatch), dist = { S: 0, A: 0, B: 0, C: 0, D: 0 }, sum = 0, nScore = 0, coefSum = 0, meritSum = 0;
+    var evs = perfAppliedEvals(c).filter(perfDeptMatch), dist = { S: 0, A: 0, B: 0, C: 0, D: 0 }, sum = 0, nScore = 0, coefSum = 0;
     evs.forEach(function (v) {
       var r = perfApplyRow(v);
       dist[r.grade] = (dist[r.grade] || 0) + 1; distAll[r.grade] = (distAll[r.grade] || 0) + 1;
       if (r.final != null) { sum += r.final; nScore++; sumScore += r.final; nScoreAll++; }
-      coefSum += r.payCoef; meritSum += r.merit; meritAll += r.merit; sumN++;
+      coefSum += r.payCoef; sumN++;
       var pp = persons[r.empId];
-      if (!pp) { pp = persons[r.empId] = { id: r.empId, name: r.name, dept: r.dept, posName: r.posName, grades: {}, scores: [], merit: 0, n: 0 }; order.push(r.empId); }
-      pp.grades[c] = r.grade; if (r.final != null) pp.scores.push(r.final); pp.merit += r.merit; pp.n++;
+      if (!pp) { pp = persons[r.empId] = { id: r.empId, name: r.name, dept: r.dept, posName: r.posName, grades: {}, scores: [], n: 0 }; order.push(r.empId); }
+      pp.grades[c] = r.grade; if (r.final != null) pp.scores.push(r.final); pp.n++;
     });
-    return { cy: c, n: evs.length, avg: nScore ? Math.round(sum / nScore * 10) / 10 : null, dist: dist, avgCoef: evs.length ? Math.round(coefSum / evs.length * 100) / 100 : 0, merit: meritSum };
+    return { cy: c, n: evs.length, avg: nScore ? Math.round(sum / nScore * 10) / 10 : null, dist: dist, avgCoef: evs.length ? Math.round(coefSum / evs.length * 100) / 100 : 0 };
   });
   var avgAll = nScoreAll ? Math.round(sumScore / nScoreAll * 10) / 10 : null;
   var html = `<div class="panel pf-listpanel pf-archpanel" style="margin-top:16px">
@@ -20772,11 +20515,10 @@ function perfAnnualHTML(year) {
       <span>覆盖月份 <b>${months.length}</b> 个月</span>
       <span>累计生效 <b>${sumN}</b> 人次（${order.length} 人）</span>
       <span>年度平均分 <b>${avgAll == null ? "—" : avgAll.toFixed(1)}</b></span>
-      <span>年度功勋值合计 <b>${meritAll}</b> 分</span>
       <span class="pf-archdist">${["S", "A", "B", "C", "D"].map(function (g) { return `<span class="pf-archg">${perfGradeTag(g)}<b>${distAll[g] || 0}</b></span>`; }).join("")}</span>
     </div>`;
-  html += `<div class="pf-subh"><b>${ic("clock")} 月度汇总</b><span class="mut">每月已生效人数 / 平均分 / 等级分布 / 人均薪酬系数 / 功勋值合计</span></div>
-    <div class="pf-tablewrap"><table class="pf-table resp"><thead><tr><th>月份</th><th>已生效人数</th><th>平均分</th><th>S</th><th>A</th><th>B</th><th>C</th><th>D</th><th>人均薪酬系数</th><th>功勋值合计</th><th style="text-align:right">操作</th></tr></thead><tbody>`;
+  html += `<div class="pf-subh"><b>${ic("clock")} 月度汇总</b><span class="mut">每月已生效人数 / 平均分 / 等级分布 / 人均薪酬系数</span></div>
+    <div class="pf-tablewrap"><table class="pf-table resp"><thead><tr><th>月份</th><th>已生效人数</th><th>平均分</th><th>S</th><th>A</th><th>B</th><th>C</th><th>D</th><th>人均薪酬系数</th><th style="text-align:right">操作</th></tr></thead><tbody>`;
   rowsData.forEach(function (r) {
     html += `<tr>
       <td data-l="月份"><div class="pf-td"><b>${perfEsc(perfCycleLabel(r.cy))}</b></div></td>
@@ -20784,7 +20526,6 @@ function perfAnnualHTML(year) {
       <td data-l="平均分"><div class="pf-td mono"><b>${r.avg == null ? "—" : r.avg.toFixed(1)}</b></div></td>
       ${["S", "A", "B", "C", "D"].map(function (g) { return `<td data-l="${g} 级"><div class="pf-td mono">${r.dist[g] || 0}</div></td>`; }).join("")}
       <td data-l="人均薪酬系数"><div class="pf-td mono">${r.avgCoef}</div></td>
-      <td data-l="功勋值合计"><div class="pf-td mono">${r.merit} 分</div></td>
       <td data-l="操作"><div class="pf-td"><div class="pf-actwrap" style="justify-content:flex-end"><button class="btn xs ghost" onclick="perfSetCycle('${r.cy}')">${ic("chart")} 查看该月</button><button class="btn xs ghost" onclick="perfExportMonth('${r.cy}')">${ic("down")} 导出</button></div></div></td></tr>`;
   });
   html += `<tr class="pf-totalrow"><td data-l="月份"><div class="pf-td"><b>${y} 年度合计</b></div></td>
@@ -20792,12 +20533,12 @@ function perfAnnualHTML(year) {
       <td data-l="平均分"><div class="pf-td mono"><b>${avgAll == null ? "—" : avgAll.toFixed(1)}</b></div></td>
       ${["S", "A", "B", "C", "D"].map(function (g) { return `<td data-l="${g} 级"><div class="pf-td mono"><b>${distAll[g] || 0}</b></div></td>`; }).join("")}
       <td data-l="人均薪酬系数"><div class="pf-td mono">—</div></td>
-      <td data-l="功勋值合计"><div class="pf-td mono"><b>${meritAll} 分</b></div></td><td></td></tr>`;
+      <td></td></tr>`;
   html += `</tbody></table></div>`;
   /* 个人年度汇总 */
   var plist = order.map(function (id) { return persons[id]; }).sort(function (a, b) { return String(a.dept || "").localeCompare(String(b.dept || ""), "zh-CN") || String(a.name || "").localeCompare(String(b.name || ""), "zh-CN"); });
-  html += `<div class="pf-subh" style="margin-top:14px"><b>${ic("users")} 个人年度汇总</b><span class="mut">各月等级轨迹 · 有效月数 · 年度平均分 · 年度功勋值（共 ${plist.length} 人）</span></div>
-    <div class="pf-tablewrap"><table class="pf-table pf-list resp"><thead><tr><th>员工</th>${months.map(function (c) { return `<th>${perfCycleParts(c).m} 月</th>`; }).join("")}<th>有效月数</th><th>年度平均分</th><th>年度功勋值</th></tr></thead><tbody>`;
+  html += `<div class="pf-subh" style="margin-top:14px"><b>${ic("users")} 个人年度汇总</b><span class="mut">各月等级轨迹 · 有效月数 · 年度平均分（共 ${plist.length} 人）</span></div>
+    <div class="pf-tablewrap"><table class="pf-table pf-list resp"><thead><tr><th>员工</th>${months.map(function (c) { return `<th>${perfCycleParts(c).m} 月</th>`; }).join("")}<th>有效月数</th><th>年度平均分</th></tr></thead><tbody>`;
   plist.forEach(function (pp) {
     var avg = pp.scores.length ? Math.round(pp.scores.reduce(function (a, b) { return a + b; }, 0) / pp.scores.length * 10) / 10 : null;
     html += `<tr>
@@ -20805,7 +20546,7 @@ function perfAnnualHTML(year) {
       ${months.map(function (c) { return `<td data-l="${perfCycleParts(c).m} 月"><div class="pf-td">${pp.grades[c] ? perfGradeTag(pp.grades[c]) : '<span class="mut">—</span>'}</div></td>`; }).join("")}
       <td data-l="有效月数"><div class="pf-td mono">${pp.n}</div></td>
       <td data-l="年度平均分"><div class="pf-td mono"><b>${avg == null ? "—" : avg.toFixed(1)}</b></div></td>
-      <td data-l="年度功勋值"><div class="pf-td mono"><b>${pp.merit}</b> 分</div></td></tr>`;
+      </tr>`;
   });
   html += `</tbody></table></div>
     <div class="pf-leg">${ic("lock")} 年度汇总按各月已生效（CEO 已审 / 已存档）结果自动归集，随月度结果变更实时更新；月度表可按月导出 CSV，年度表可一键导出全年明细（每月一行）。</div></div>`;
@@ -20863,14 +20604,13 @@ function perfApplyHTML(cy) {
     <div class="talent-head-r">
       ${perfDeptSelHTML(perfPeopleAll(cy).concat(evsAll))}
       <button class="btn sm" onclick="perfExportMonth('${cy}')">${ic("down")} 导出本月（CSV）</button>
-      <button class="btn sm ghost" onclick="go('merit')">${ic("medal")} 去功勋值模块</button>
     </div></div>`;
   if (!evsAll.length) {
-    html += `<div class="empty">${ic("chart")}本周期还没有已生效的绩效结果。<br>月度核定经 HRD 复核、CEO 线下审核登记后，系统自动生成等级、薪酬系数与功勋值（S 40 / A 20 / 低于 A 0），并按月留存、按年汇总。</div></div>`;
+    html += `<div class="empty">${ic("chart")}本周期还没有已生效的绩效结果。<br>月度核定经 HRD 复核、CEO 线下审核登记后，系统自动生成等级与薪酬系数，并按月留存、按年汇总。</div></div>`;
   } else if (!evs.length) {
     html += perfDeptEmptyHTML("在本周期暂无已生效的绩效结果（可切换月份或其他部门查看）。") + `</div>`;
   } else {
-    html += `<div class="pf-tablewrap"><table class="pf-table pf-list resp"><thead><tr><th>员工</th><th>基础得分</th><th>最终得分</th><th>等级 / 薪酬系数</th><th>绩效发放比例</th><th>制度应用</th><th>绩效功勋值</th><th>备注</th><th style="text-align:right">操作</th></tr></thead><tbody>`;
+    html += `<div class="pf-tablewrap"><table class="pf-table pf-list resp"><thead><tr><th>员工</th><th>基础得分</th><th>最终得分</th><th>等级 / 薪酬系数</th><th>绩效发放比例</th><th>制度应用</th><th>备注</th><th style="text-align:right">操作</th></tr></thead><tbody>`;
     evs.forEach(function (v) {
       var r = perfApplyRow(v);
       html += `<tr>
@@ -20880,15 +20620,13 @@ function perfApplyHTML(cy) {
         <td data-l="等级 / 系数"><div class="pf-td"><div>${perfGradeTag(r.grade)}</div><div class="pf-sub">薪酬系数 ${r.payCoef}</div></div></td>
         <td data-l="绩效发放比例"><div class="pf-td mono"><b>${perfEsc(r.ratio)}</b></div></td>
         <td data-l="制度应用"><div class="pf-td pf-applytxt">${perfEsc(r.rule)}${r.grade === "C" || r.grade === "D" ? `<div class="pf-sub">需执行 PIP${v.perfAlert2 ? " · 淘汰预警" : ""}</div>` : ""}</div></td>
-        <td data-l="绩效功勋值"><div class="pf-td"><div>${r.hasMerit ? `<b class="mono">${r.merit}</b> 分` : '<span class="mut">未同步（见备注）</span>'}</div>${r.hasMerit ? (r.manual ? '<div class="pf-sub">已人工调整 · ' + perfEsc(r.manualBy || "") + "</div>" : '<div class="pf-sub">自动同步 · S 40 / A 20 / 低于 A 0</div>') : ""}</div></td>
         <td data-l="备注"><div class="pf-td" style="font-size:11.5px">${r.remark ? perfEsc(r.remark) : '<span class="mut">—</span>'}</div></td>
         <td class="pf-actcell" data-l="操作"><div class="pf-td"><div class="pf-actwrap">
           <button class="btn xs ghost" onclick="perfEvalOpen('${v.empId}')">${ic("doc")} 查看</button>
-          <button class="btn xs ghost" onclick="perfMeritAdjust('${v.id}')"${perfIsHrd() ? "" : " disabled title=\"仅 HRD 可调整\""}>${ic("edit")} 调整功勋值</button>
           <button class="btn xs ghost" onclick="perfPrint('eval','${v.id}')">${ic("doc")} 打印</button>
         </div></div></td></tr>`;
     });
-    html += `</tbody></table></div><div class="pf-leg">${ic("lock")} 功勋值自动记录在「智纳 · 功勋值」中，与个人 / 年度 / 月度累计实时联动；HRD 可在此人工微调（会留痕并需填写原因）。月度留存可按月导出 CSV；年度汇总见下方。</div></div>`;
+    html += `</tbody></table></div><div class="pf-leg">${ic("lock")} 月度留存可按月导出 CSV；年度汇总见下方。</div></div>`;
   }
   /* 年度留存与汇总 */
   html += perfAnnualHTML(PERF_ANNUAL_YEAR || perfCycleParts(cy).y);
@@ -21400,7 +21138,7 @@ function perfEvalModalRender() {
       <div class="pf-sec-h" style="margin-top:12px"><b>${ic("chart")} 目标完成情况核定</b><span class="mut">${(ev.gradeOnly || (ev.summaryOnly && !ev.itemsScored)) ? "指标项目与权重（按上传 / 导入的指标表或 360 环评任务）" : "对照月初指标表，逐项填写「实际完成」与「完成度」；该项得分 = 模块权重 × 模块内权重 × 完成度"}</span></div>
       <div id="pfEvalItems">${perfEvalItemsHTML(ed.items, editable, ev)}</div>
       ${hist ? `<div class="pf-filebox" style="margin-top:10px">${hist}</div>` : ""}
-      <div class="pf-leg">${ic("lock")} 流程：HRBP 提交 → HRD 复核（可退回）→ CEO 审核（线下）→ 登记后结果生效，自动计算等级 / 薪酬系数，同步功勋值并写入员工档案（PIP / 淘汰预警 / 核心人才）。</div>
+      <div class="pf-leg">${ic("lock")} 流程：HRBP 提交 → HRD 复核（可退回）→ CEO 审核（线下）→ 登记后结果生效，自动计算等级 / 薪酬系数，并写入员工档案（PIP / 淘汰预警 / 核心人才）。</div>
     </div>
     <div class="ef-actions pf-actions">${perfEvalActionsHTML(ev, editable)}</div>`;
   document.getElementById("modal").style.display = "flex";
@@ -21504,10 +21242,10 @@ function perfEvalCeoOk(id) {
   var now = Date.now();
   ev.status = "ceo_ok"; ev.ceoBy = nowUser(); ev.ceoAt = now; ev.updatedAt = now; ev.updatedBy = nowUser();
   var calc = perfApplyResult(ev);
-  logAction("绩效", "登记CEO已审（线下）· 结果生效", ev.empName || "", perfCycleLabel(ev.cycle) + (calc ? " · 结果生效 · 已联动功勋值与智纳" : ""));
+  logAction("绩效", "登记CEO已审（线下）· 结果生效", ev.empName || "", perfCycleLabel(ev.cycle) + (calc ? " · 结果生效 · 已联动智纳员工档案" : ""));
   save();
   try { if (document.getElementById("modalBody").dataset.kind === "perfEval") perfEvalModalRender(); else render(); } catch (e) { try { render(); } catch (_) { } }
-  if (calc) toast("结果已生效：" + (calc.final == null ? calc.grade + " 级（等级制）" : perfScoreTxt(calc.final) + " 分 · " + calc.grade + " 级") + " · 已同步功勋值（" + perfMeritScoreOf(ev) + " 分）与员工档案");
+  if (calc) toast("结果已生效：" + (calc.final == null ? calc.grade + " 级（等级制）" : perfScoreTxt(calc.final) + " 分 · " + calc.grade + " 级") + " · 已联动员工档案");
 }
 function perfEvalArchive(id) {
   if (!(perfIsSsc() || perfIsHrd())) return toast("仅 SSC 或 HRD 可确认存档");
@@ -21521,7 +21259,7 @@ function perfEvalArchive(id) {
 }
 
 /* ============================================================
-   结果应用：功勋值同步、连续性判定、档案联动
+   结果应用：连续性判定、档案联动
    ============================================================ */
 function perfAppliedEval(empId, cycle) {
   var ev = perfEvalOf(cycle, empId);
@@ -21545,36 +21283,8 @@ function perfApplyResult(ev) {
   ev.baseScore = calc.base; ev.finalScore = calc.final; ev.grade = calc.grade; ev.payCoef = calc.payCoef; ev.dims = calc.dims;
   ev.appliedAt = ev.appliedAt || now;
   var e = perfLooseEmp(ev.empId), cp = perfCycleParts(ev.cycle);
-  /* 1) 功勋值：S 40 / A 20 / 低于 A（B=0，含 C/D）按制度直接计入，无需 CEO 再核 */
-  var mscore = calc.grade === "S" ? 40 : (calc.grade === "A" ? 20 : 0);
-  var msub = calc.grade === "S" ? "S" : (calc.grade === "A" ? "A" : "B");
-  if (!Array.isArray(DB.merits)) DB.merits = [];
-  var mid = perfMeritIdFor(ev.cycle, ev.empId);
-  var m = DB.merits.filter(function (x) { return x && (x.id === mid || (x.src === "perf" && x.perfCycle === ev.cycle && x.empId === ev.empId)); })[0] || null;
-  var settled = false;
-  try { settled = !!meritIsSettled(cp.y); } catch (_) { settled = false; }
-  if (settled) {
-    ev.meritSyncNote = "该年度功勋值已清算封账，未写入（如需补记请先在功勋值模块撤销清算）";
-  } else {
-    if (!m) { m = { id: mid, createdAt: now, createdBy: "系统·绩效联动", audit: [] }; DB.merits.push(m); }
-    m.empId = ev.empId; m.empName = (e && e.name) || ev.empName || ""; m.empNo = (e && e.empNo) || "";
-    m.dept = (e && e.dept) || ev.dept || ""; m.posName = (e && e.posName) || ev.posName || "";
-    m.year = cp.y; m.month = cp.m;
-    if (!m.manualEdit) {
-      m.type = "perf"; m.sub = msub; m.score = mscore;
-      var scoreTxt = calc.final == null ? "等级制" : perfScoreTxt(calc.final) + " 分";
-      m.title = cp.y + " 年 " + cp.m + " 月绩效 " + calc.grade + " 级" + (calc.redline ? "（红线清零）" : "（" + scoreTxt + "）");
-      m.desc = "月度绩效核定结果：" + (calc.final == null ? "等级 " + calc.grade + "（等级制考核，无百分制分数）" : "最终得分 " + scoreTxt + "，等级 " + calc.grade) + "，绩效薪酬系数 " + calc.payCoef +
-        (calc.redline ? "；触发绩效红线，当月绩效清零" : "") + "。按《薪火功勋值制度》绩效按等级直接计分：S 级 40 分、A 级 20 分、低于 A 级 0 分。";
-    }
-    m.at = perfEndTs(ev.cycle);
-    m.stage = "approved"; m.src = "perf"; m.perfCycle = ev.cycle; m.perfEvalId = ev.id;
-    m.updatedAt = now; m.updatedBy = "系统·绩效联动";
-    if (!Array.isArray(m.audit)) m.audit = [];
-    if (!m.audit.length) m.audit = [{ k: "approved", by: "系统·绩效联动", at: now, note: "月度绩效核定 CEO 审核登记后自动计入" }];
-    ev.meritId = m.id; ev.meritScore = m.score; ev.meritSyncedAt = now; ev.meritSyncNote = "";
-  }
-  /* 2) 智纳联动：员工档案写最新等级、PIP、淘汰预警、核心人才储备池 */
+
+  /* 智纳联动：员工档案写最新等级、PIP、淘汰预警、核心人才储备池 */
   var st = perfStreakGrade(ev.empId, ev.cycle, "CD");
   var sSt = perfStreakGrade(ev.empId, ev.cycle, "S");
   if (e) {
@@ -21610,47 +21320,6 @@ function perfTalentList() {
   return (DB.employees || []).filter(function (e) { return e && e.perfTalent && ["试用", "正式", "待离职"].indexOf(e.status || "") >= 0; });
 }
 function perfAlertCount() { return perfAlertList().filter(function (e) { return perfScopeAll() || perfBpOfEmp(e) === nowUser(); }).length; }
-
-/* ---------- 功勋值人工调整 ---------- */
-function perfMeritAdjust(evId) {
-  if (!perfIsHrd()) return toast("仅 HRD 可调整绩效功勋值");
-  var ev = perfEvalById(evId); if (!ev) return toast("核定记录不存在");
-  if (ev.status !== "ceo_ok" && ev.status !== "archived") return toast("结果生效后才能调整功勋值");
-  var m = perfMeritRecOf(ev); if (!m) return toast("未找到关联的功勋值记录（可能年度已封账）");
-  if (typeof meritIsSettled === "function" && meritIsSettled(m.year)) return toast(m.year + " 年度功勋值已清算封账，请先到功勋值模块撤销清算");
-  var mb = document.getElementById("modalBody"); mb.classList.remove("sheet"); mb.dataset.kind = "perfMerit";
-  mb.innerHTML = `<h3>${ic("medal")} 调整绩效功勋值 · ${perfEsc(ev.empName || "")} <button class="icon-btn" style="margin-left:auto" onclick="closeModal()">${ic("x")}</button></h3>
-    <div class="mut" style="font-size:12px;margin:-4px 0 12px">${perfEsc(perfCycleLabel(ev.cycle))} · 当前等级 <b>${perfEsc(ev.grade || "")}</b>（自动计分：S 40 / A 20 / 低于 A 0）。人工调整仅修改功勋值分值，不改变绩效等级与薪酬系数；调整会写入操作留痕。</div>
-    <div class="row">
-      <div><label>调整后功勋值（分）</label><input id="pf_mscore" type="number" min="0" max="40" step="1" value="${perfNum(m.score, 0)}"></div>
-      <div><label>当前记录</label><input value="${perfEsc(m.year + " 年 " + m.month + " 月 · " + (m.title || "月度绩效"))}" disabled></div>
-    </div>
-    <div style="margin-top:10px"><label>调整原因（必填）</label><textarea id="pf_mnote" rows="2" placeholder="如：经 HRD 复核，按实际贡献调整为 …">${perfEsc(m.manualNote || "")}</textarea></div>
-    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
-      <button class="btn ghost" onclick="closeModal()">取消</button>
-      <button class="btn" onclick="perfMeritAdjustSave('${ev.id}')">${ic("check")} 确认调整</button>
-    </div>`;
-  document.getElementById("modal").style.display = "flex";
-}
-function perfMeritAdjustSave(evId) {
-  if (!perfIsHrd()) return toast("仅 HRD 可调整绩效功勋值");
-  var ev = perfEvalById(evId); if (!ev) return;
-  var m = perfMeritRecOf(ev); if (!m) return toast("未找到关联的功勋值记录");
-  var sc = Number((document.getElementById("pf_mscore") || {}).value);
-  if (!isFinite(sc) || sc < 0 || sc > 40) return toast("绩效功勋值需在 0–40 分之间");
-  var note = String(((document.getElementById("pf_mnote") || {}).value) || "").trim();
-  if (!note) return toast("请填写调整原因");
-  if (typeof meritIsSettled === "function" && meritIsSettled(m.year)) return toast(m.year + " 年度功勋值已清算封账，不能修改");
-  var before = perfNum(m.score, 0), now = Date.now();
-  m.score = sc; m.manualEdit = true; m.manualNote = note; m.manualBy = nowUser(); m.manualAt = now;
-  m.updatedAt = now; m.updatedBy = nowUser();
-  if (!Array.isArray(m.audit)) m.audit = [];
-  m.audit.push({ k: "manual", by: nowUser(), at: now, note: "人工调整绩效功勋值：" + before + " → " + sc + " 分 · " + note });
-  ev.meritScore = sc; ev.updatedAt = now; ev.updatedBy = nowUser();
-  logAction("绩效", "调整绩效功勋值", ev.empName || "", perfCycleLabel(ev.cycle) + " · " + before + " → " + sc + " 分 · " + note);
-  save(); closeModal(); render();
-  toast("已调整「" + (ev.empName || "") + "」绩效功勋值为 " + sc + " 分");
-}
 
 /* ---------- 打印签字表 ---------- */
 function perfPrint(kind, id) {
@@ -21754,7 +21423,7 @@ function perfEmpCard(e) {
   if (!e) return "";
   var evs = (DB.perfEvals || []).filter(function (v) { return v && v.empId === e.id && (v.status === "ceo_ok" || v.status === "archived"); })
     .sort(function (a, b) { return String(b.cycle).localeCompare(String(a.cycle)); });
-  var h = `<div class="pf-empcard"><div class="pf-empcard-h">${ic("target")} <b>绩效档案</b> <span class="mut" style="font-size:11px">智绩 · 自动联动花名册与功勋值</span>
+  var h = `<div class="pf-empcard"><div class="pf-empcard-h">${ic("target")} <b>绩效档案</b> <span class="mut" style="font-size:11px">智绩 · 自动联动花名册与员工档案</span>
     <button class="btn xs ghost" style="margin-left:auto" onclick="closeModal();perfOpenFromEmp('${e.id}')">${ic("target")} 去智绩</button></div>`;
   if (!evs.length && !e.perfLatest && !e.perfAlert && !e.perfPip && !e.perfTalent) {
     h += `<div class="mut" style="font-size:12px">暂无已生效的月度绩效结果（月度核定经 HRD 复核、CEO 线下审核登记后自动写入）。</div></div>`;
@@ -21763,14 +21432,13 @@ function perfEmpCard(e) {
   var latest = evs[0], c = latest ? perfCalcFull(latest) : null;
   h += `<div class="pf-empcard-body">`;
   if (latest && c) {
-    h += `<div class="pf-emplatest">最近一次：<b>${perfEsc(perfCycleLabel(latest.cycle))}</b> ${perfGradeTag(c.grade)} <b class="mono">${perfScoreTxt(c.final)}</b>${c.final == null ? " 等级制" : " 分"} · 薪酬系数 ${c.payCoef} · 功勋 ${perfMeritScoreOf(latest)} 分${perfMeritRecOf(latest) && perfMeritRecOf(latest).manualEdit ? "（已人工调整）" : ""}</div>`;
+    h += `<div class="pf-emplatest">最近一次：<b>${perfEsc(perfCycleLabel(latest.cycle))}</b> ${perfGradeTag(c.grade)} <b class="mono">${perfScoreTxt(c.final)}</b>${c.final == null ? " 等级制" : " 分"} · 薪酬系数 ${c.payCoef}</div>`;
   }
   if (evs.length > 1) h += `<div class="pf-empgrades">${evs.slice(0, 8).map(function (v) { var cc = perfCalcFull(v); return `<span class="pf-gchip" title="${perfEsc(v.cycle + " · " + (cc.final == null ? "等级制" : perfScoreTxt(cc.final) + " 分"))}">${perfEsc(String(v.cycle).slice(5))} 月 ${perfGradeTag(cc.grade)}</span>`; }).join("")}</div>`;
   if (e.perfAlert) h += `<div class="pf-empflag bad">${ic("alert")} ${perfEsc(e.perfAlert.text || "连续两个月 C/D，触发淘汰预警")}</div>`;
   else if (e.perfPip) h += `<div class="pf-empflag warn">${ic("alert")} PIP 绩效改进：${perfEsc(e.perfPip.cycle || "")} ${perfEsc(e.perfPip.grade || "")} 级 · 面谈截止 ${perfEsc(perfDate(e.perfPip.interviewBy))} · 签 PIP 截止 ${perfEsc(perfDate(e.perfPip.pipBy))} · 复评 ${perfEsc(perfDate(e.perfPip.nextReview))}</div>`;
   if (e.perfTalent) h += `<div class="pf-empflag gold">${ic("medal")} ${perfEsc(e.perfTalent.text || "连续 3 个月 S 级 · 核心人才储备池")}</div>`;
-  h += `<div class="pf-empcard-foot"><span class="mut" style="font-size:11px">共 ${evs.length} 次已生效月度结果；功勋值已按 S 40 / A 20 / 低于 A 0 自动计入「智纳 · 功勋值」。</span>
-    <button class="btn xs ghost" onclick="closeModal();go('merit')">${ic("medal")} 功勋值</button></div></div></div>`;
+  h += `<div class="pf-empcard-foot"><span class="mut" style="font-size:11px">共 ${evs.length} 次已生效月度结果。</span></div></div></div>`;
   return h;
 }
 function perfTimingPanel() {
@@ -21863,7 +21531,6 @@ function perfTodoRows() {
    ------------------------------------------------------------
    · 数据源：《炽光时代 11 月全员绩效结果汇总》+ 各部门指标确认表 / 核定表 / 360 环评表 / PDF 原表；
    · 审核环节已通过 → 指标确认与月度核定均直接置为「已存档（最终结果）」；
-   · 写入功勋值（S 40 / A 20 / 其余 0），联动真实在册员工的员工档案；
    · 幂等：写入 settings[perfImport202611] 标记后不再重复导入。
    ============================================================ */
 function perfNovSeedFlag(cy) { return "perfImport" + String(cy || "").replace("-", ""); }
@@ -21929,7 +21596,7 @@ function perfSeedNov() {
     });
     DB.perfEvals.forEach(function (v) { if (v && v.cycle === cy && v.source === "import") { try { perfApplyResult(v); } catch (e) { } } });
     DB.settings.push({ id: flag, at: Date.now(), by: "系统 · 11 月资料导入", cycle: cy, n: nG, note: "指标确认 " + nG + " 份 / 月度核定 " + nE + " 份 · 审核已通过 · 视为最终结果" });
-    try { logAction("绩效", "导入 2026 年 11 月绩效资料", perfCycleLabel(cy), nG + " 人生成指标确认与月度核定（已存档 · 最终结果），自动联动功勋值与员工档案"); } catch (e) { }
+    try { logAction("绩效", "导入 2026 年 11 月绩效资料", perfCycleLabel(cy), nG + " 人生成指标确认与月度核定（已存档 · 最终结果），自动联动员工档案"); } catch (e) { }
     return true;
   } catch (e) { try { console.warn("perfSeedNov", e); } catch (_) { } return false; }
 }
@@ -22020,7 +21687,7 @@ function vStaff(){
   const leftHint=isLeft
     ?"已离职人员单独汇总（正式员工 + 实习生），仅作存档查阅，不计入在职 / 用工事务 / 绩效考核范围"
     :(staffKind==="intern"
-      ?"实习生单独成册（只有实习期，不计入绩效 / 功勋累计）；已离职人员已移入「离职人员」汇总"
+      ?"实习生单独成册（只有实习期，不计入绩效考核）；已离职人员已移入「离职人员」汇总"
       :"正式员工（含试用期、待入职、待离职）；已离职人员已移入「离职人员」汇总");
   html+=`<div class="panel" style="margin-top:18px">
     <div class="stf-kindbar">
@@ -22506,7 +22173,6 @@ function empDel(id) {
   var nm = String(e.name || "").trim() || "未命名";
   var offs = (DB.offboardings || []).filter(function (o) { return o && o.empId === id; });
   if (offs.some(function (o) { return !o.finished; })) return toast("该人员有未结束的离职流程，请先在「智纳 · 离职」处理");
-  var meritN = (DB.merits || []).filter(function (m) { return m && m.empId === id; }).length;
   var dupN = (DB.employees || []).filter(function (x) {
     return x && x.id !== id && String(x.name || "").trim() === nm;
   }).length;
@@ -22516,15 +22182,11 @@ function empDel(id) {
     esc(e.posName || "岗位待定") + ' · 来源 ' + esc(empSrcTxt(e) || "管理员建档") +
     (e.onboardAt ? " · 入职 " + fmtD(e.onboardAt) : "") + '</span><br><br>' +
     (dupN ? '<span class="mut">花名册里还有 <b>' + dupN + '</b> 条同名记录 —— 如果这条是重复扫码多出来的，删掉它即可。</span><br><br>' : '') +
-    (meritN ? '该人员名下有 <b>' + meritN + '</b> 条功勋值记录，会一并删除。<br><br>' : '') +
     '删除后其他同事下次同步也会一并删除；操作会记入操作留痕，<b>不可撤销</b>。',
     "确认删除", function () {
-      (DB.merits || []).filter(function (m) { return m && m.empId === id; }).forEach(function (m) { tomb("merits", m.id); });
-      DB.merits = (DB.merits || []).filter(function (m) { return !m || m.empId !== id; });
       tomb("employees", id);
       DB.employees = (DB.employees || []).filter(function (x) { return !x || x.id !== id; });
-      logAction("员工", "删除人员档案", nm, "来源 " + (empSrcTxt(e) || "管理员建档") + " · 工号 " + (e.empNo || "—") +
-        (meritN ? " · 连带功勋值 " + meritN + " 条" : ""));
+      logAction("员工", "删除人员档案", nm, "来源 " + (empSrcTxt(e) || "管理员建档") + " · 工号 " + (e.empNo || "—"));
       save(); render(); toast('已删除「' + nm + '」的人员档案');
     });
 }
@@ -23816,1272 +23478,6 @@ function impCommit(dupOk) {
   if (bad) msg += "，缺姓名 " + bad + " 行未导入";
   if (badId) msg += "，证件号异常 " + badId + " 行已忽略证件号";
   toast(msg);
-}
-
-/* ================= 功勋值记录（依据《薪火功勋值制度》） =================
-   累计口径（2026-12 二次调整）：三级独立累计
-     ① 个人累计：一个人一个总数，跨年度连续累加（已清算年度按封账值叠加）；
-     ② 年度独立累计：每年一个独立值，一年一清算（12/31 后核算），清算即封账；
-     ③ 月度独立累计：每月一个独立值（当月得分），另给年内累计。
-   清算：DB.meritSettles 存该年度全员快照；清算后该年度不再接受新增/修改
-   （要调整先撤销清算）；资格核定也取清算时的结论。
-   保留：在职期间长期保留；离职 / 放弃人员离职后保留 MERIT_KEEP_YEARS 年
-   （名单里仍可查），期满自动归档（数据不删，记录明细仍可查）。
-   严重违规仍是「当年清零」，该年度不计入累计。
-   制度口径（PDF）：年度 1/1—12/31 核算并向全员公示；
-   五类构成：月度绩效（S 40 / A 20 / 低于 A 0）、价值观践行（部门申报或荣誉替
-   代，20）、业务突破（核心 40 / 参与 10）、特殊贡献（50—100）、里程碑事件
-   （+5，当月 TOP3 额外 +5）。
-   计入规则：绩效按等级直接计分，其余须经 CEO 审核通过；严重违规当年清零。
-   结算资格：绩效累计 ≥120、无连续三个月为 0、价值观 ≥1 次、无严重违规、核算时在职。
-   数据：DB.merits（一条 = 一次申报/认定），名单实时取 DB.employees 在职正职员工
-       （试用 / 正式 / 待离职，实习生不累计；待入职 / 已离职 / 已放弃不计）。 */
-
-var MERIT_TYPES = [
-  { k: "perf", t: "月度绩效", short: "绩效", ic: "chart", cls: "perf",
-    subs: [{ k: "S", t: "S 级", s: 40 }, { k: "A", t: "A 级", s: 20 }, { k: "B", t: "低于 A 级", s: 0 }],
-    rule: "按月度绩效等级直接计分：S 级 40 分、A 级 20 分、低于 A 级 0 分。此项按绩效等级直接计入，无须 CEO 审核。" },
-  { k: "value", t: "价值观践行", short: "价值观", ic: "spark", cls: "value",
-    subs: [{ k: "dept", t: "部门申报", s: 20 }, { k: "honor", t: "荣誉替代（银质勋章及以上）", s: 20 }],
-    rule: "每部门每月最多申报 2 人、每月 28 日前申报，每人每月上限 1 条；年度内获公司级银质勋章及以上荣誉可直接计 20 分。同一件事已获勋章的不重复计值。" },
-  { k: "biz", t: "业务突破", short: "业务突破", ic: "pos", cls: "biz",
-    subs: [{ k: "core", t: "核心贡献者", s: 40 }, { k: "join", t: "参与贡献者", s: 10 }],
-    rule: "部门／项目组指标达成后推荐：核心贡献者 40 分（1—2 名）、参与贡献者 10 分；须经功勋管委会审核、CEO 通过。" },
-  { k: "special", t: "特殊贡献", short: "特殊贡献", ic: "eval", cls: "special",
-    subs: [{ k: "strategy", t: "战略制定", s: 50 }, { k: "finance", t: "融资推进", s: 50 }, { k: "resource", t: "资源链接", s: 50 }],
-    rule: "每次 50—100 分。员工／团队自主申报，或由功勋管委会月度审议作为替代认定，报 CEO 最终裁定。" },
-  { k: "mile", t: "里程碑事件", short: "里程碑", ic: "target", cls: "mile",
-    subs: [{ k: "event", t: "里程碑事件", s: 5 }, { k: "top3", t: "月度 TOP3 额外", s: 5 }],
-    rule: "每日提交，经总助初筛后报 CEO 认定，认定为里程碑事件 +5；当月获评 TOP3 额外 +5。" },
-  { k: "violation", t: "严重违规", short: "违规", ic: "lock", cls: "bad",
-    subs: [{ k: "loss", t: "重大失误造成损失", s: 0 }, { k: "rumor", t: "消极散播谣言", s: 0 },
-      { k: "shirk", t: "多次推诿不配合", s: 0 }, { k: "rule", t: "违反员工手册／制度", s: 0 },
-      { k: "other", t: "其他不利于公司或团队稳定的行为", s: 0 }],
-    rule: "经公司核查认定后，当年功勋值不予结算（等同清零），取消当年度分红／期权授予资格；下一年度重新计算。" }
-];
-var MERIT_TYPE_BY_K = {};
-MERIT_TYPES.forEach(function (t) { MERIT_TYPE_BY_K[t.k] = t; });
-var MERIT_SCORE_TYPES = MERIT_TYPES.filter(function (t) { return t.k !== "violation"; });
-
-var MERIT_STAGES = [
-  { k: "draft", t: "草稿", cls: "gray" },
-  { k: "declared", t: "已申报", cls: "blue" },
-  { k: "reviewed", t: "管委会已评", cls: "violet" },
-  { k: "approved", t: "CEO 已核", cls: "green" },
-  { k: "published", t: "已公示", cls: "gold" },
-  { k: "rejected", t: "未通过", cls: "red" }
-];
-var MERIT_STAGE_BY_K = {};
-MERIT_STAGES.forEach(function (s) { MERIT_STAGE_BY_K[s.k] = s; });
-
-/* 页面筛选状态（不做持久化，切页保留） */
-var meritYear = -1, meritQ = "", meritType = "", meritStage = "", meritMonth = "", meritView = "staff";
-
-function meritInitYear() {
-  /* -1 = 还没选过；0 = 全部年份（记录明细的时间维度），不能被当成「未选」 */
-  if (meritYear == null || meritYear < 0) meritYear = new Date().getFullYear();
-  return meritYear;
-}
-function meritAll() { return (DB.merits || []).filter(function (m) { return m && m.id; }); }
-function meritTypeDef(k) { return MERIT_TYPE_BY_K[k] || { t: k || "—", short: k || "—", subs: [], rule: "" }; }
-function meritStageDef(k) { return MERIT_STAGE_BY_K[k] || MERIT_STAGES[0]; }
-function meritSubDef(m) {
-  var t = meritTypeDef(m && m.type);
-  var hit = (t.subs || []).filter(function (x) { return x.k === (m && m.sub); })[0];
-  return hit || null;
-}
-function meritSubTxt(m) {
-  var s = meritSubDef(m);
-  if (s) return s.t;
-  if (m && m.sub) return String(m.sub);
-  return "—";
-}
-/* 一条记录是否计入个人累计（年度结算也按此口径切片）：绩效按等级直接计；其余须 CEO 核定或已公示；违规不计分 */
-function meritEffective(m) {
-  if (!m) return false;
-  if (m.stage === "draft" || m.stage === "rejected") return false;
-  if (m.type === "violation") return false;
-  if (m.type === "perf") return true;
-  return m.stage === "approved" || m.stage === "published";
-}
-function meritVoided(empId, year) {
-  return meritAll().some(function (m) {
-    return m.empId === empId && m.year === year && m.type === "violation" &&
-      (m.stage === "approved" || m.stage === "published");
-  });
-}
-
-/* ---------- 三级累计：个人 / 年度 / 月度；年度一年一清算 ---------- */
-var MERIT_KEEP_YEARS = 2;                 /* 离职后历史数据保留年限 */
-var MERIT_UNSETTLE_MSG = "已清算并封账，如需调整请先在「年度清算」里撤销清算";
-
-function meritSettles() { return (DB.meritSettles || []).filter(function (x) { return x && Number(x.year); }); }
-function meritSettleOf(year) {
-  var y = Number(year) || 0;
-  return meritSettles().filter(function (x) { return Number(x.year) === y; })[0] || null;
-}
-function meritIsSettled(year) { return !!meritSettleOf(year); }
-function meritSettleItem(year, empId) {
-  var st = meritSettleOf(year);
-  if (!st) return null;
-  return (st.items || []).filter(function (x) { return x && x.empId === empId; })[0] || null;
-}
-/* 年度独立累计：已清算年度取封账快照，未清算年度按实时记录 */
-function meritYearSum(empId, year) {
-  var it = meritSettleItem(year, empId);
-  if (!it) {
-    var live = meritSum(empId, year);
-    live.settled = false; live.settleAt = 0;
-    return live;
-  }
-  var by = it.by || {};
-  var o = {
-    perf: Number(by.perf) || 0, value: Number(by.value) || 0, biz: Number(by.biz) || 0,
-    special: Number(by.special) || 0, mile: Number(by.mile) || 0,
-    n: Number(it.n) || 0, pending: 0, voided: !!it.voided, settled: true,
-    settleAt: (function () { var h = meritSettleOf(year); return (h && Number(h.at)) || 0; })()
-  };
-  o.total = o.voided ? 0 : (Number(it.total) || 0);
-  return o;
-}
-/* 年度资格：已清算年度用清算时的结论，未清算按实时规则核定 */
-function meritYearElig(empId, year) {
-  var it = meritSettleItem(year, empId);
-  var live = meritEligibility(empId, year);
-  if (!it) return live;
-  var fail = it.fail || [];
-  var items = live.items.map(function (x) {
-    return { k: x.k, t: x.t, txt: x.txt, ok: fail.indexOf(x.t) < 0 };
-  });
-  return { ok: !!it.elig, voided: !!it.voided, sum: meritYearSum(empId, year), items: items, settled: true };
-}
-
-/* ---------- 名单：与花名册实时同步（在职正职：正式 / 试用 / 待离职；实习生不累计） ---------- */
-var MERIT_STAFF_ST = { "正式": 0, "试用": 1, "待离职": 2 };
-/* 实习生口径沿用花名册：试用期字段含「实习」/ 岗位名含「实习」/ 现行合同为实习协议。
-   但已转正的人不再算实习生——转正后 probation 常保留「实习 6 个月」、岗位名也可能带「实习」，
-   否则会把正职误排掉。 */
-function meritIsIntern(e) {
-  if (!e) return false;
-  if (e.status === "正式" || e.regAt) return false;
-  try { return typeof isInternEmp === "function" ? !!isInternEmp(e) : false; } catch (_) { return false; }
-}
-function meritStaffList() {
-  var list = (DB.employees || []).filter(function (e) {
-    if (!e || !e.name) return false;
-    if (!MERIT_STAFF_ST.hasOwnProperty(e.status)) return false; /* 待入职 / 已离职 / 已放弃不计 */
-    return !meritIsIntern(e);                                   /* 实习生一律不累计 */
-  });
-  list.sort(function (a, b) {
-    var sa = MERIT_STAFF_ST[a.status], sb = MERIT_STAFF_ST[b.status];
-    if (sa !== sb) return sa - sb;
-    return String(a.name).localeCompare(String(b.name), "zh-CN");
-  });
-  return list;
-}
-/* 离职人员：档案不删，功勋值历史保留；离职满 MERIT_KEEP_YEARS 年后归档（数据仍在） */
-function meritLeaverAt(e) {
-  if (!e) return 0;
-  if (Number(e.leaveAt)) return Number(e.leaveAt);
-  /* 老数据没落离职日：退回最后更新时间，再退回该人最后一条功勋值记录时间 */
-  if (Number(e.updatedAt)) return Number(e.updatedAt);
-  var last = meritAll().filter(function (m) { return m.empId === e.id; })
-    .sort(function (a, b) {
-      return (Number(b.at) || Number(b.createdAt) || 0) - (Number(a.at) || Number(a.createdAt) || 0);
-    })[0];
-  return last ? (Number(last.at) || Number(last.createdAt) || 0) : 0;
-}
-function meritKeepUntil(e) {
-  var at = meritLeaverAt(e);
-  return at ? addMonths(dayStart(at), 12 * MERIT_KEEP_YEARS) : 0;
-}
-function meritIsLeaver(e) { return !!e && (e.status === "已离职" || e.status === "已放弃"); }
-/* 离职保留期内、且有功勋值记录 → 仍出现在功勋值名单 */
-function meritLeaverLive(e) {
-  if (!meritIsLeaver(e)) return false;
-  if (!meritRecsOfEmp(e.id, 0).length) return false;
-  var until = meritKeepUntil(e);
-  return !until || until > Date.now();
-}
-/* 已归档（离职满 2 年）人数：只在提示里出现 */
-function meritLeaverArchived() {
-  return (DB.employees || []).filter(function (e) {
-    return e && e.name && meritIsLeaver(e) && meritRecsOfEmp(e.id, 0).length && !meritLeaverLive(e);
-  }).length;
-}
-/* 功勋值名单：在职正职 + 离职保留期内（有功勋值记录） */
-function meritRoster() {
-  var out = meritStaffList().slice();
-  (DB.employees || []).forEach(function (e) {
-    if (e && e.name && meritLeaverLive(e)) out.push(e);
-  });
-  out.sort(function (a, b) {
-    var sa = MERIT_STAFF_ST.hasOwnProperty(a.status) ? MERIT_STAFF_ST[a.status] : 9;
-    var sb = MERIT_STAFF_ST.hasOwnProperty(b.status) ? MERIT_STAFF_ST[b.status] : 9;
-    if (sa !== sb) return sa - sb;
-    return String(a.name).localeCompare(String(b.name), "zh-CN");
-  });
-  return out;
-}
-/* 员工当前档案优先（改名 / 调岗后记录跟着变），档案不在了用记录里的快照 */
-function meritEmpOf(m) {
-  var e = m && m.empId ? empOfById(m.empId) : null;
-  if (e) return { e: e, name: e.name || m.empName || "—", empNo: e.empNo || m.empNo || "", dept: e.dept || m.dept || "", posName: e.posName || m.posName || "", status: e.status || "" };
-  return { e: null, name: (m && m.empName) || "—", empNo: (m && m.empNo) || "", dept: (m && m.dept) || "", posName: (m && m.posName) || "", status: "已离开" };
-}
-function meritRecsOfEmp(empId, year) {
-  return meritAll().filter(function (m) { return m.empId === empId && (!year || m.year === year); })
-    .sort(function (a, b) { return (b.at || 0) - (a.at || 0) || (b.createdAt || 0) - (a.createdAt || 0); });
-}
-function meritRecs(year) {
-  return meritAll().filter(function (m) { return !year || m.year === year; })
-    .sort(function (a, b) { return (b.at || 0) - (a.at || 0) || (b.createdAt || 0) - (a.createdAt || 0); });
-}
-/* 年度汇总：{ total, by:{perf,value,biz,special,mile}, n, pending, voided } */
-function meritSum(empId, year) {
-  var by = { perf: 0, value: 0, biz: 0, special: 0, mile: 0 };
-  var n = 0, pending = 0;
-  meritRecsOfEmp(empId, year).forEach(function (m) {
-    if (m.type === "violation") {
-      if (m.stage === "approved" || m.stage === "published") by.voided = (by.voided || 0) + 1;
-      return;
-    }
-    if (meritEffective(m)) { by[m.type] = (by[m.type] || 0) + (Number(m.score) || 0); n++; }
-    else if (m.stage !== "draft" && m.stage !== "rejected") pending++;
-  });
-  by.total = by.perf + by.value + by.biz + by.special + by.mile;
-  by.n = n; by.pending = pending;
-  return by;
-}
-/* 按年度切片（年度独立累计）：{ 2026:{year,total,by,n,pending,voided,settled,settleAt}, ... } */
-function meritAggRows(empId) {
-  var out = {};
-  meritAll().forEach(function (m) {
-    if (m.empId !== empId) return;
-    var y = Number(m.year) || 0;
-    if (y) out[y] = out[y] || { year: y };
-  });
-  /* 已清算但本人当年没有任何明细记录的年度也要出现（清算快照里可能有 0 分条目） */
-  meritSettles().forEach(function (st) {
-    if (meritSettleItem(st.year, empId)) out[Number(st.year)] = out[Number(st.year)] || { year: Number(st.year) };
-  });
-  Object.keys(out).forEach(function (k) {
-    var y = Number(k), v = meritYearSum(empId, y);
-    out[k] = {
-      year: y,
-      by: { perf: v.perf, value: v.value, biz: v.biz, special: v.special, mile: v.mile },
-      total: v.total, n: v.n, pending: v.pending,
-      voided: !!v.voided, settled: !!v.settled, settleAt: v.settleAt || 0
-    };
-  });
-  return out;
-}
-/* 个人累计（全时段）：跨年度相加；已清算年度按封账值，违规年度不计分 */
-function meritSumAll(empId) {
-  var rows = meritAggRows(empId);
-  var by = { perf: 0, value: 0, biz: 0, special: 0, mile: 0 };
-  var n = 0, pending = 0, years = [], voidYears = [];
-  Object.keys(rows).map(function (k) { return rows[k]; })
-    .sort(function (a, b) { return b.year - a.year; })
-    .forEach(function (o) {
-      years.push(o);
-      if (o.voided) { voidYears.push(o.year); return; }
-      by.perf += o.by.perf; by.value += o.by.value; by.biz += o.by.biz;
-      by.special += o.by.special; by.mile += o.by.mile;
-      n += o.n; pending += o.pending;
-    });
-  by.total = by.perf + by.value + by.biz + by.special + by.mile;
-  by.n = n; by.pending = pending; by.years = years; by.voidYears = voidYears;
-  by.voided = voidYears.length > 0;
-  return by;
-}
-
-/* 某年 12 个月的当月独立累计（已清算年度取封账值），返回长度 12 的数组 */
-function meritMonthAgg(empId, year) {
-  var it = meritSettleItem(year, empId);
-  if (it && Array.isArray(it.months) && it.months.length === 12) {
-    return it.months.map(function (v) { return Number(v) || 0; });
-  }
-  var arr = [];
-  for (var i = 0; i < 12; i++) arr.push(0);
-  meritRecsOfEmp(empId, year).forEach(function (m) {
-    if (!meritEffective(m)) return;
-    var mi = (Number(m.month) || 1) - 1;
-    if (mi < 0 || mi > 11) return;
-    arr[mi] += Number(m.score) || 0;
-  });
-  return arr;
-}
-/* 月度独立累计：当月 / 年内累计 / 计入条数 */
-function meritMonthRows(empId, year) {
-  var arr = meritMonthAgg(empId, year), recs = meritRecsOfEmp(empId, year), out = [], acc = 0;
-  for (var i = 0; i < 12; i++) {
-    var v = Number(arr[i]) || 0;
-    acc += v;
-    var n = recs.filter(function (m) { return meritEffective(m) && Number(m.month) === i + 1; }).length;
-    out.push({ m: i + 1, v: v, acc: acc, n: n });
-  }
-  return out;
-}
-
-/* 月度绩效分（12 个月），用于「连续三个月为 0」判定 */
-function meritPerfMonthly(empId, year) {
-  var arr = [];
-  for (var i = 0; i < 12; i++) arr.push(0);
-  meritRecsOfEmp(empId, year).forEach(function (m) {
-    if (m.type !== "perf" || !meritEffective(m)) return;
-    var mi = (Number(m.month) || 1) - 1;
-    if (mi < 0 || mi > 11) return;
-    arr[mi] += Number(m.score) || 0;
-  });
-  return arr;
-}
-/* 判定区间：入职当年从入职月起算，历史年份算到 12 月，当年只算到当前月 */
-function meritPerfWindow(empId, year) {
-  var e = empOfById(empId) || {};
-  var at = e.onboardAt || e.onboardDate || 0;
-  var start = 1;
-  if (at) {
-    var d = new Date(at);
-    if (d.getFullYear() === year) start = d.getMonth() + 1;
-    else if (d.getFullYear() > year) start = 13;
-  }
-  var nowY = new Date().getFullYear();
-  var end = year < nowY ? 12 : (year > nowY ? 0 : new Date().getMonth() + 1);
-  return { start: start, end: end };
-}
-function meritPerfGap(empId, year) {
-  var arr = meritPerfMonthly(empId, year), w = meritPerfWindow(empId, year);
-  var max = 0, cur = 0;
-  for (var i = w.start - 1; i < w.end && i < 12; i++) {
-    if ((arr[i] || 0) <= 0) { cur++; if (cur > max) max = cur; }
-    else cur = 0;
-  }
-  return { max: max, arr: arr, win: w };
-}
-/* 结算资格核定（制度第四章） */
-function meritEligibility(empId, year) {
-  var e = empOfById(empId) || {};
-  var sum = meritYearSum(empId, year);
-  var gap = meritPerfGap(empId, year);
-  var voided = meritVoided(empId, year);
-  var onJob = e.status !== "已离职" && e.status !== "已放弃";
-  var items = [
-    { k: "perf", t: "月度绩效累计 ≥ 120 分", ok: sum.perf >= 120, txt: sum.perf + " 分" },
-    { k: "gap", t: "不得连续三个月绩效为 0", ok: gap.max < 3, txt: gap.max ? "最长连续 " + gap.max + " 个月" : "无中断" },
-    { k: "value", t: "价值观践行 ≥ 1 次", ok: sum.value > 0, txt: sum.value ? "已达成" : "全年 0 次" },
-    { k: "violation", t: "无严重违规认定", ok: !voided, txt: voided ? "已认定违规" : "—" },
-    { k: "active", t: "年度核算时仍在职", ok: onJob, txt: e.status || "—" }
-  ];
-  return { ok: items.every(function (x) { return x.ok; }), items: items, voided: voided, sum: sum, gap: gap };
-}
-/* 计算某类某子类应得分值 */
-function meritSubScore(type, sub) {
-  var t = meritTypeDef(type);
-  var hit = (t.subs || []).filter(function (x) { return x.k === sub; })[0];
-  return hit ? hit.s : 0;
-}
-
-/* ---------- 佐证文件 ---------- */
-function meritKindOf(mime, name) {
-  var s = String(mime || ""), n = String(name || "");
-  if (/^image\//.test(s) || /\.(png|jpe?g|gif|webp|bmp|heic|heif)$/i.test(n)) return "image";
-  if (/^video\//.test(s) || /\.(mp4|mov|m4v|webm|ogv|avi|mkv)$/i.test(n)) return "video";
-  if (/^audio\//.test(s) || /\.(mp3|wav|m4a|aac|ogg)$/i.test(n)) return "audio";
-  if (/pdf/i.test(s) || /\.pdf$/i.test(n)) return "pdf";
-  return "file";
-}
-function meritKindTxt(k) {
-  return { image: "图片", video: "视频", audio: "音频", pdf: "PDF", file: "文件" }[k] || "文件";
-}
-function meritKindIc(k) {
-  return { image: "image", video: "video", audio: "audio", pdf: "doc", file: "doc" }[k] || "doc";
-}
-/* 附件地址补 sharecode：应用网关对缺 sharecode 的 /api/* 请求会返回「链接不完整」页 */
-function meritFileSrc(f) {
-  var u = (f && (f.url || f.dataUrl)) || "";
-  if (!u) return "";
-  if (/^data:/i.test(u)) return u;
-  if (u.indexOf("sharecode=") >= 0) return u;
-  var sc = "";
-  try { sc = new URLSearchParams(location.search).get("sharecode") || ""; } catch (e) { }
-  if (!sc) { try { sc = invSharecode(); } catch (e2) { sc = ""; } }
-  if (!sc) return u;
-  return u + (u.indexOf("?") >= 0 ? "&" : "?") + "sharecode=" + encodeURIComponent(sc);
-}
-function meritFileSize(n) {
-  n = Number(n) || 0;
-  if (n < 1024) return n + " B";
-  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
-  return (n / 1048576).toFixed(1) + " MB";
-}
-
-/* ---------- 页面 ---------- */
-function meritMatchRec(m) {
-  if (meritType && m.type !== meritType) return false;
-  if (meritStage && m.stage !== meritStage) return false;
-  if (meritMonth && Number(m.month) !== Number(meritMonth)) return false;
-  return true;
-}
-function meritQueryHit(name, empNo, dept) {
-  var q = meritQ.trim().toLowerCase();
-  if (!q) return true;
-  return String(name || "").toLowerCase().indexOf(q) >= 0 ||
-    String(empNo || "").toLowerCase().indexOf(q) >= 0 ||
-    String(dept || "").toLowerCase().indexOf(q) >= 0;
-}
-function meritStaffFiltered() {
-  var dim = meritType || meritStage || meritMonth;
-  return meritRoster().filter(function (e) {
-    if (!meritQueryHit(e.name, e.empNo, e.dept)) return false;
-    if (!dim) return true;
-    /* 年度下拉选「全部年份」时按全时段记录筛，选中某年只在该年切片里筛 */
-    return meritRecsOfEmp(e.id, Number(meritYear) || 0).some(meritMatchRec);
-  });
-}
-
-function meritRecsFiltered() {
-  return meritRecs(Number(meritYear) || 0).filter(function (m) {
-    if (!meritMatchRec(m)) return false;
-    var who = meritEmpOf(m);
-    return meritQueryHit(who.name, who.empNo, who.dept);
-  });
-}
-function meritYearOpts() {
-  var y = new Date().getFullYear(), set = {};
-  for (var i = y + 1; i >= y - 4; i--) set[i] = 1;
-  meritAll().forEach(function (m) { var yy = Number(m.year); if (yy) set[yy] = 1; });
-  meritSettles().forEach(function (st) { var yy = Number(st.year); if (yy) set[yy] = 1; });
-  return Object.keys(set).map(Number).sort(function (a, b) { return b - a; });
-}
-
-function meritScoreCls(type) { return "mt-t-" + (meritTypeDef(type).cls || "gray"); }
-
-function vMerit() {
-  meritInitYear();
-  var year = meritYear;                       /* 0 = 全部年份（记录明细的时间切片） */
-  var curY = new Date().getFullYear(), curMo = new Date().getMonth() + 1;
-  var staff = meritStaffList();                /* 在职正职（KPI 口径） */
-  var roster = meritRoster();                  /* 在职 + 离职保留期内 */
-  var recs = meritRecs(year);
-  var totalAll = 0, totalYear = 0, monthAll = 0, pendingN = 0, pubN = 0, voidN = 0, yearSet = {};
-  roster.forEach(function (e) {
-    var a = meritSumAll(e.id);
-    totalAll += a.total;
-    pendingN += a.pending;
-    if (a.voided) voidN++;
-    (a.years || []).forEach(function (o) { yearSet[o.year] = 1; });
-  });
-  staff.forEach(function (e) {
-    totalYear += meritYearSum(e.id, curY).total;
-    monthAll += meritMonthAgg(e.id, curY)[curMo - 1] || 0;
-  });
-  recs.forEach(function (m) { if (m.stage === "approved") pubN++; });
-  var monthN = meritRecs(curY).filter(function (m) {
-    return Number(m.month) === curMo && m.stage !== "draft" && m.stage !== "rejected";
-  }).length;
-  var yN = Object.keys(yearSet).length;
-  var leaverN = roster.length - staff.length;
-  var archivedN = meritLeaverArchived();
-  var curSettled = meritIsSettled(curY);
-
-  var html = `<div class="between wrap">
-    <div style="min-width:0">
-      <div style="font-size:16px;font-weight:780;display:flex;align-items:center;gap:8px">${ic("medal")} 功勋值记录</div>
-      <div class="mut" style="margin-top:4px;max-width:760px">
-        依据《薪火功勋值制度》<b>三级累计</b>：<b>个人累计</b>（一个人一个总数，跨年度连续累加）、
-        <b>年度独立累计</b>（每年一个值，<b>一年一清算</b>、清算即封账）、<b>月度独立累计</b>（每月一个值）。
-        五类构成：<b>月度绩效 · 价值观践行 · 业务突破 · 特殊贡献 · 里程碑事件</b>；绩效按等级直接计分，
-        其余须经管委会评定、CEO 审核后计入。名单与花名册实时同步：<b>在职正职员工（含试用期）</b>，实习生不累计；
-        <b>离职人员离职后 ${MERIT_KEEP_YEARS} 年内</b>历史数据仍可查询。
-      </div>
-    </div>
-    <div class="toolbar">
-      ${empSensitiveView() ? `<button class="btn sm" onclick="openMeritForm()">${ic("plus")} 记录功勋值</button>` : ""}
-      <select class="mt-exp" onchange="if(this.value){exportMeritCSV(this.value);this.value='';}">
-        <option value="">导出…</option>
-        <option value="summary">个人 / 年度累计</option>
-        <option value="month">月度累计</option>
-        <option value="detail">记录明细</option>
-      </select>
-      ${empSensitiveView() && pubN ? `<button class="btn sm ghost" onclick="meritPublishAll()">${ic("check")} 公示本年度（${pubN}）</button>` : ""}
-    </div>
-  </div>`;
-
-  html += `<div class="talent-kpis ob-kpis">
-    <div class="kpi"><div class="kpi-lbl">在职正职员工</div><div class="num">${staff.length}</div>
-      <div class="kpi-foot">含试用期 · 实习生不累计${leaverN ? ` · 离职保留 ${leaverN} 人` : ""}${voidN ? ` · ${voidN} 人有清零年度` : ""}</div></div>
-    <div class="kpi"><div class="kpi-lbl">个人累计总分</div><div class="num">${totalAll}</div>
-      <div class="kpi-foot">全员累加 · 覆盖 ${yN || 0} 个年度</div></div>
-    <div class="kpi" style="cursor:pointer" onclick="meritSet('year','${curY}')">
-      <div class="kpi-lbl">${curY} 年独立累计</div><div class="num">${totalYear}</div>
-      <div class="kpi-foot">${curMo} 月 ${monthAll} 分 · ${monthN} 条记录 · ${curSettled ? "已清算" : "待清算"}</div></div>
-    <div class="kpi" style="cursor:${pendingN ? "pointer" : "default"}" onclick="${pendingN ? "meritSet('stage','declared')" : ""}">
-      <div class="kpi-lbl">待评定 / 待公示</div>
-      <div class="num" style="color:${pendingN ? "var(--warn,#c07a0a)" : "var(--ok,#0f9d76)"}">${pendingN}</div>
-      <div class="kpi-foot">已申报、尚未计入累计</div></div>
-  </div>`;
-
-  /* 工具栏：年度 / 视图 / 筛选 */
-  html += `<div class="panel mt-bar" style="margin-top:14px">
-    <div class="mt-tools">
-      <div class="mt-seg">
-        <button class="mt-seg-i${meritView === "staff" ? " on" : ""}" onclick="meritSet('view','staff')">${ic("users")} 员工累计</button>
-        <button class="mt-seg-i${meritView === "records" ? " on" : ""}" onclick="meritSet('view','records')">${ic("doc")} 记录明细</button>
-      </div>
-      <div class="mt-search">${ic("search")}<input id="mt_q" value="${esc(meritQ)}" placeholder="搜索员工姓名 / 工号 / 部门"
-        oninput="meritSearch(this.value)"></div>
-      <select onchange="meritSet('year',this.value)"><option value="0"${Number(meritYear) === 0 ? " selected" : ""}>全部年份</option>${meritYearOpts().map(function (y) {
-    return `<option value="${y}"${Number(meritYear) === y ? " selected" : ""}>${y} 年度${meritIsSettled(y) ? "（已清算）" : ""}</option>`;
-  }).join("")}</select>
-      <select onchange="meritSet('type',this.value)"><option value="">全部类型</option>${MERIT_TYPES.map(function (t) {
-    return `<option value="${t.k}"${meritType === t.k ? " selected" : ""}>${esc(t.t)}</option>`;
-  }).join("")}</select>
-      <select onchange="meritSet('stage',this.value)"><option value="">全部状态</option>${MERIT_STAGES.map(function (s) {
-    return `<option value="${s.k}"${meritStage === s.k ? " selected" : ""}>${esc(s.t)}</option>`;
-  }).join("")}</select>
-      <select onchange="meritSet('month',this.value)"><option value="">全年</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (m) {
-    return `<option value="${m}"${Number(meritMonth) === m ? " selected" : ""}>${m} 月</option>`;
-  }).join("")}</select>
-      ${(meritQ || meritType || meritStage || meritMonth) ? `<button class="btn xs ghost" onclick="meritClearFilter()">清空筛选</button>` : ""}
-    </div>
-  </div>`;
-
-  if (meritView === "staff") {
-    var list = meritStaffFiltered();
-    if (!roster.length) {
-      html += `<div class="empty">${ic("users")}花名册里还没有在职正职员工。<br>
-        员工在「智纳 · 入职收集」复核确认后会自动落档，也可以在「花名册」手工添加。</div>`;
-    } else if (!list.length) {
-      html += `<div class="empty">${ic("search")}没有匹配的员工。<br>换个关键词，或清空筛选条件。</div>`;
-    } else {
-      html += `<div class="mt-grid">${list.map(meritStaffCard).join("")}</div>`;
-    }
-  } else {
-    var rl = meritRecsFiltered();
-    if (!recs.length) {
-      html += `<div class="empty">${ic("medal")}${year ? year + " 年度" : "全部年份"}还没有功勋值记录。<br>
-        ${empSensitiveView() ? "点右上角「记录功勋值」开始登记，可上传图片、文档、视频作为佐证。" : "记录由人力资源部登记后在此公示。"}</div>`;
-    } else if (!rl.length) {
-      html += `<div class="empty">${ic("search")}没有匹配的记录。<br>换个关键词，或清空筛选条件。</div>`;
-    } else {
-      html += `<div class="mt-grid mt-grid-rec">${rl.map(meritRecordCard).join("")}</div>`;
-    }
-  }
-  html += meritSettlePanel();
-  if (archivedN) html += `<div class="ef-tip" style="padding:10px 2px 0">
-    另有 ${archivedN} 位离职已满 ${MERIT_KEEP_YEARS} 年的员工，功勋值历史已归档（数据保留，可在「记录明细」里按记录查询）。</div>`;
-  return html;
-}
-
-/* 员工卡：个人累计 + 年度独立累计 + 月度独立累计 + 五类分项 + 当年资格进度 */
-function meritStaffCard(e) {
-  var year = new Date().getFullYear();
-  var curMo = new Date().getMonth() + 1;
-  var all = meritSumAll(e.id);
-  var ys = meritYearSum(e.id, year);
-  var mo = meritMonthAgg(e.id, year)[curMo - 1] || 0;
-  var leaver = meritIsLeaver(e);
-  var keepUntil = leaver ? meritKeepUntil(e) : 0;
-  var elig = meritYearElig(e.id, year);
-  var voidNow = !!ys.voided;
-  var rate = Math.min(100, Math.round(ys.perf / 120 * 100));
-  var parts = [
-    { k: "perf", v: all.perf }, { k: "value", v: all.value }, { k: "biz", v: all.biz },
-    { k: "special", v: all.special }, { k: "mile", v: all.mile }
-  ];
-  return `<div class="mt-card mt-emp${voidNow ? " mt-void" : ""}">
-    <div class="mt-card-h">
-      <span class="mt-ava">${esc(String(e.name || "?").slice(0, 1))}</span>
-      <div style="min-width:0;flex:1">
-        <div class="mt-name"><b>${esc(e.name || "—")}</b>
-          ${(e.status === "试用" && !isInternEmp(e)) ? `<i class="mt-tag soft">试用期</i>` : ""}
-          ${e.status === "待离职" ? `<i class="mt-tag warn">待离职</i>` : ""}
-          ${leaver ? `<i class="mt-tag gray">已离职</i>` : ""}
-          ${voidNow ? `<i class="mt-tag bad">${year} 年清零</i>` : ""}</div>
-        <div class="mt-sub">${esc([e.dept || "部门待定", e.posName || "岗位待定"].join(" · "))}</div>
-        ${leaver ? `<div class="mt-sub">${keepUntil ? `保留至 ${fmtD(keepUntil)}` : "历史数据保留"} · 不再新增记录</div>` : ""}
-      </div>
-      <div class="mt-scorebox">
-        <div class="mt-score">${all.total}<span>分</span></div>
-        <div class="mt-score-sub">个人累计 · ${(all.years || []).length} 个年度</div>
-        <div class="mt-score-sub">${year} 年 ${ys.total}${ys.settled ? "（已清算）" : ""}</div>
-        <div class="mt-score-sub">${curMo} 月 ${mo}</div>
-      </div>
-    </div>
-    <div class="mt-parts" title="五类分项（全时段累计）">${parts.map(function (p) {
-    var t = meritTypeDef(p.k);
-    return `<div class="mt-part ${p.v ? "" : "zero"}"><i>${esc(t.short)}</i><b>${p.v}</b></div>`;
-  }).join("")}</div>
-    <div class="mt-bar-wrap">
-      <div class="mt-bar-l"><span>${year} 年绩效 <b>${ys.perf}</b> / 120 分（结算资格线）</span>
-        <span class="mt-n">累计 ${all.n} 条${all.pending ? ` · ${all.pending} 待评` : ""}</span></div>
-      <div class="mt-prog"><i style="width:${rate}%;background:${ys.perf >= 120 ? "var(--ok,#0f9d76)" : "var(--accent)"}"></i></div>
-    </div>
-    <div class="mt-card-f">
-      <button class="btn xs ghost" onclick="openMeritProfile('${e.id}')">${ic("doc")} 明细</button>
-      ${(!leaver && empSensitiveView()) ? `<button class="btn xs ghost" onclick="openMeritForm('',{empId:'${e.id}'})">${ic("plus")} 记录</button>` : ""}
-      <button class="btn xs ghost" onclick="exportMeritCSV('staff','${e.id}')">${ic("down")} 导出</button>
-    </div>
-  </div>`;
-}
-
-/* 记录卡：类型 / 分值 / 员工 / 事由 / 佐证 / 状态 / 操作 */
-function meritRecordCard(m) {
-  var t = meritTypeDef(m.type);
-  var who = meritEmpOf(m);
-  var st = meritStageDef(m.stage);
-  var files = m.files || [];
-  var thumbs = files.filter(function (f) { return meritKindOf(f.mime, f.name) === "image"; }).slice(0, 3);
-  var eff = meritEffective(m);
-  return `<div class="mt-card mt-rec${eff ? "" : " mt-off"}">
-    <div class="mt-card-h">
-      <span class="mt-ic ${meritScoreCls(m.type)}">${ic(t.ic || "doc")}</span>
-      <div style="min-width:0;flex:1">
-        <div class="mt-rec-t"><b>${esc(t.t)}</b><i class="mt-tag ${m.type === "violation" ? "bad" : "soft"}">${esc(meritSubTxt(m))}</i></div>
-        <div class="mt-sub">${esc(who.name)}${who.dept ? " · " + esc(who.dept) : ""} · ${m.year}-${String(m.month || 1).padStart(2, "0")}</div>
-      </div>
-      <div class="mt-rec-score${m.type === "violation" ? " bad" : (m.score ? "" : " zero")}">${m.type === "violation" ? "清零" : (m.score || 0) + "<span>分</span>"}</div>
-    </div>
-    <div class="mt-rec-title">${esc(m.title || "（未填写事由）")}</div>
-    ${m.desc ? `<div class="mt-rec-desc">${esc(m.desc).slice(0, 160)}${String(m.desc).length > 160 ? "…" : ""}</div>` : ""}
-    ${thumbs.length ? `<div class="mt-thumbs">${thumbs.map(function (f) {
-    return `<span class="mt-thumb"><img src="${esc(meritFileSrc(f))}" alt="${esc(f.name || "")}" loading="lazy"></span>`;
-  }).join("")}${files.length > thumbs.length ? `<span class="mt-thumb more">+${files.length - thumbs.length}</span>` : ""}</div>` : ""}
-    <div class="mt-rec-f">
-      <i class="mt-tag ${st.cls}">${esc(st.t)}</i>
-      ${files.length ? `<span class="mt-meta">${ic("doc")} ${files.length} 个佐证</span>` : `<span class="mt-meta mut">无佐证</span>`}
-      ${eff ? "" : `<span class="mt-meta mut">未计入</span>`}
-      <div class="mt-rec-acts">
-        <button class="btn xs ghost" onclick="meritDetail('${m.id}')">详情</button>
-        ${empSensitiveView() ? `<button class="btn xs ghost" onclick="openMeritForm('${m.id}')">改</button>` : ""}
-      </div>
-    </div>
-  </div>`;
-}
-
-/* ---------- 交互 ---------- */
-function meritSet(k, v) {
-  if (k === "view") meritView = v;
-  else if (k === "year") { meritYear = Number(v) >= 0 ? Number(v) : new Date().getFullYear(); }
-  else if (k === "type") meritType = v;
-  else if (k === "stage") { meritStage = meritStage === v ? "" : v; }
-  else if (k === "month") meritMonth = v;
-  render();
-}
-var _meritQTimer = 0;
-function meritSearch(v) {
-  meritQ = v || "";
-  clearTimeout(_meritQTimer);
-  _meritQTimer = setTimeout(function () {
-    var box = document.getElementById("main");
-    var keep = document.getElementById("mt_q");
-    var pos = keep && keep.selectionStart != null ? keep.selectionStart : null;
-    render();
-    var el = document.getElementById("mt_q");
-    if (el) { el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch (e) { } }
-  }, 260);
-}
-function meritClearFilter() {
-  meritQ = ""; meritType = ""; meritStage = ""; meritMonth = "";
-  render();
-}
-
-/* ---------- 员工个人明细（抽屉）：个人 / 年度 / 月度 三级独立累计 + 清算 + 资格 ---------- */
-function openMeritProfile(empId, year) {
-  var e = empOfById(empId);
-  var curY = new Date().getFullYear(), curMo = new Date().getMonth() + 1;
-  var sy = Number(year) || curY;
-  var who = e ? { name: e.name, dept: e.dept, posName: e.posName, status: e.status, empNo: e.empNo } : { name: "—" };
-  var leaver = e ? meritIsLeaver(e) : true;
-  var keepUntil = (leaver && e) ? meritKeepUntil(e) : 0;
-  var all = meritSumAll(empId);                 /* 个人维度：全时段累计 */
-  var s = meritYearSum(empId, sy);              /* 年度独立累计（已清算取封账值） */
-  var curSum = meritYearSum(empId, curY);
-  var curMoV = meritMonthAgg(empId, curY)[curMo - 1] || 0;
-  var elig = meritYearElig(empId, sy);
-  var recs = meritRecsOfEmp(empId, sy);
-  var rows = meritMonthRows(empId, sy);
-  var settled = !!s.settled;
-  var parts = [
-    { k: "perf", v: all.perf }, { k: "value", v: all.value }, { k: "biz", v: all.biz },
-    { k: "special", v: all.special }, { k: "mile", v: all.mile }
-  ];
-  var yTabs = (all.years || []).map(function (o) {
-    return `<button class="mt-ytab${o.year === sy ? " on" : ""}${o.voided ? " void" : ""}" onclick="openMeritProfile('${empId}',${o.year})">
-      <b>${o.year}${o.settled ? `<em>已清</em>` : ""}</b><i>${o.voided ? "当年清零" : o.total + " 分"}</i><s>${o.n} 条</s></button>`;
-  }).join("");
-  var moCells = rows.map(function (r) {
-    var now = sy === curY && r.m === curMo;
-    return `<div class="mt-mcell${r.v ? "" : " zero"}${now ? " now" : ""}"
-      title="${sy} 年 ${r.m} 月：当月 ${r.v} 分 · 年内累计 ${r.acc} 分 · ${r.n} 条">
-      <s>${r.m} 月</s><b>${r.v}</b><i>累计 ${r.acc}</i></div>`;
-  }).join("");
-  var body = `<h3>${ic("medal")} ${esc(who.name || "—")} · 功勋值
-      <button class="icon-btn" onclick="closeDrawer()">${ic("x")}</button></h3>
-    <div class="mut" style="margin:-4px 0 12px">${esc([who.empNo || "", who.dept || "", who.posName || ""].filter(Boolean).join(" · ") || "—")}
-      ${who.status ? ` · ${esc(who.status)}` : ""} · 累计 ${all.n} 条计入记录${leaver && keepUntil ? ` · 保留至 ${fmtD(keepUntil)}` : ""}</div>
-    <div class="mt-total">
-      <div style="min-width:132px">
-        <div class="mt-total-l">个人累计功勋值（全时段）</div>
-        <div class="mt-total-n">${all.total}<span>分</span></div>
-        <div class="mt-total-s">${(all.years || []).length} 个年度 · 跨年连续累加</div>
-      </div>
-      <div class="mt-total-parts" title="五类分项（全时段累计）">${parts.map(function (p) {
-    return `<div><i>${esc(meritTypeDef(p.k).short)}</i><b>${p.v}</b></div>`;
-  }).join("")}</div>
-    </div>
-    <div class="mt-3sum">
-      <div><s>个人累计（全时段）</s><b>${all.total}</b><small>${(all.years || []).length} 个年度</small></div>
-      <div><s>${curY} 年独立累计</s><b>${curSum.total}</b><small>${curSum.settled ? "已清算 · 封账" : "未清算 · 实时"}</small></div>
-      <div><s>${curY} 年 ${curMo} 月</s><b>${curMoV}</b><small>当月独立累计</small></div>
-    </div>
-    <div class="ef-tip" style="margin-top:8px">三级累计：个人（全时段总数）· 年度（每年一个值，<b>一年一清算</b>）· 月度（每月一个值）。
-      ${(all.voidYears || []).length ? `<b style="color:var(--bad)">${all.voidYears.join("、")} 年度认定严重违规，该年度不计入累计。</b>` : ""}
-      ${leaver ? "已离职：历史数据保留，离职满 2 年后归档。" : ""}</div>
-
-    <div class="mt-prof-h">${ic("chart")} 年度独立累计
-      <span class="mut" style="font-weight:500;margin-left:4px">点年份切换下方月度累计与资格核定</span></div>
-    ${yTabs ? `<div class="mt-ytabs">${yTabs}</div>` : `<div class="empty" style="padding:14px 10px">${ic("doc")}还没有任何年度记录。</div>`}
-
-    <div class="mt-prof-h">${ic("chart")} ${sy} 年月度独立累计
-      <span class="mut" style="font-weight:500;margin-left:4px">${sy} 年合计 ${s.total} 分${settled ? " · 已清算封账" : ""}</span></div>
-    <div class="mt-mgrid">${moCells}</div>
-
-    <div class="mt-elig">
-      <div class="mt-elig-h">${ic("check")} ${sy} 年度结算资格核定
-        ${settled ? `<i class="mt-tag green">已清算 ${esc(fmtD(s.settleAt))}</i>` : `<i class="mt-tag gray">未清算</i>`}
-        <b class="${elig.ok ? "ok" : "bad"}">${elig.ok ? "具备资格" : "不具备资格"}</b></div>
-      ${elig.items.map(function (x) {
-    return `<div class="mt-elig-i"><span class="${x.ok ? "ok" : "bad"}">${x.ok ? "✓" : "✕"}</span>
-          <span class="t">${esc(x.t)}</span><b>${esc(x.txt)}</b></div>`;
-  }).join("")}
-    </div>
-    <div class="mt-prof-h">${ic("doc")} ${sy} 年度记录
-      <span class="mut" style="font-weight:500;margin-left:4px">${recs.length} 条</span>
-      ${(!leaver && empSensitiveView()) ? `<button class="btn xs" style="margin-left:auto" onclick="closeDrawer();openMeritForm('',{empId:'${empId}'})">${ic("plus")} 新增</button>` : ""}</div>
-    ${recs.length ? recs.map(function (m) {
-    var t = meritTypeDef(m.type), st = meritStageDef(m.stage);
-    return `<div class="mt-prof-row${meritEffective(m) ? "" : " off"}" onclick="meritDetail('${m.id}')">
-        <span class="mt-ic sm ${meritScoreCls(m.type)}">${ic(t.ic || "doc")}</span>
-        <div style="min-width:0;flex:1">
-          <div class="mt-prof-t">${esc(t.t)} · ${esc(meritSubTxt(m))}</div>
-          <div class="mt-prof-s">${m.month} 月 · ${esc(m.title || "未填写事由")}${(m.files || []).length ? ` · ${(m.files || []).length} 个佐证` : ""}</div>
-        </div>
-        <div class="mt-prof-r"><b>${m.type === "violation" ? "清零" : (m.score || 0) + " 分"}</b><i class="mt-tag ${st.cls}">${esc(st.t)}</i></div>
-      </div>`;
-  }).join("") : `<div class="empty" style="padding:26px 10px">${ic("doc")}该年度还没有记录。</div>`}
-    <div class="ef-actions" style="position:static;margin-top:14px">
-      ${(!leaver && empSensitiveView()) ? `<button class="btn" onclick="closeDrawer();openMeritForm('',{empId:'${empId}'})">${ic("plus")} 记录功勋值</button>` : ""}
-      <button class="btn ghost" onclick="exportMeritCSV('staff','${empId}')">${ic("down")} 导出该员工</button>
-      <button class="btn ghost" onclick="closeDrawer()">关闭</button>
-    </div>`;
-  document.getElementById("drawerBody").innerHTML = body;
-  document.getElementById("drawerMask").style.display = "block";
-}
-
-/* ---------- 新增 / 修改表单 ---------- */
-var MERIT_EDIT = { files: [] };
-function meritStaffOpts(sel) {
-  var all = meritStaffList();
-  function opt(e) {
-    return `<option value="${e.id}"${sel === e.id ? " selected" : ""}>${esc(e.name)}${e.dept ? "（" + esc(e.dept) + "）" : ""}${(e.status === "试用" && !isInternEmp(e)) ? " · 试用期" : ""}</option>`;
-  }
-  var groups = [["正式", "在职正式"], ["试用", "试用期（正职）"], ["待离职", "待离职"]];
-  var h = `<option value="">请选择员工</option>`;
-  groups.forEach(function (g) {
-    var arr = all.filter(function (e) { return e.status === g[0]; });
-    if (arr.length) h += `<optgroup label="${g[1]}（${arr.length} 人）">${arr.map(opt).join("")}</optgroup>`;
-  });
-  return h;
-}
-function openMeritForm(id, preset) {
-  if (!empSensitiveView()) return toast("仅管理员 / 人力资源部可登记功勋值");
-  var m = id ? meritAll().filter(function (x) { return x.id === id; })[0] : null;
-  if (id && !m) return toast("记录不存在");
-  var isNew = !m;
-  var d = m || Object.assign({ year: new Date().getFullYear(), month: new Date().getMonth() + 1, type: "perf", sub: "S", at: Date.now(), stage: "declared" }, preset || {});
-  var t0 = meritTypeDef(d.type);
-  var score0 = d.score != null ? d.score : meritSubScore(d.type, d.sub);
-  MERIT_EDIT = { id: id || "", files: (m && m.files ? m.files.slice() : []) };
-  var mb = document.getElementById("modalBody");
-  mb.classList.remove("sheet");
-  mb.dataset.kind = "meritForm";
-  mb.innerHTML = `<h3>${isNew ? "记录功勋值" : "修改功勋值记录"}
-      <button class="icon-btn" onclick="closeModal()">${ic("x")}</button></h3>
-    <div class="mut" style="font-size:12px;margin:-4px 0 12px">
-      一次申报 = 一条记录，归属到某个年度的某个月，同时计入个人 / 年度 / 月度三级累计。绩效按等级自动计分，
-      其余类型须经功勋管委会评定、CEO 审核后计入。<b>已清算的年度封账</b>，要补录请先在「年度清算」里撤销清算。
-    </div>
-    <div class="ef-sec"><div class="ef-sec-t">${ic("users")} 对象与归属</div>
-      <div class="row">
-        <div><label>员工 <b class="ef-req">*</b></label>
-          <select id="mf_emp">${meritStaffOpts(d.empId)}</select></div>
-        <div><label>归属年度 / 月份 <b class="ef-req">*</b></label>
-          <div style="display:flex;gap:8px">
-            <select id="mf_year" style="flex:1">${meritYearOpts().map(function (y) {
-    return `<option value="${y}"${Number(d.year) === y ? " selected" : ""}>${y} 年${meritIsSettled(y) ? "（已清算）" : ""}</option>`;
-  }).join("")}</select>
-            <select id="mf_month" style="flex:1">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (mm) {
-    return `<option value="${mm}"${Number(d.month) === mm ? " selected" : ""}>${mm} 月</option>`;
-  }).join("")}</select>
-          </div></div></div>
-    </div>
-    <div class="ef-sec"><div class="ef-sec-t">${ic("medal")} 功勋值构成</div>
-      <div class="row">
-        <div><label>类型 <b class="ef-req">*</b></label>
-          <select id="mf_type" onchange="meritFormType(this.value)">${MERIT_TYPES.map(function (t) {
-    return `<option value="${t.k}"${d.type === t.k ? " selected" : ""}>${esc(t.t)}${t.k === "violation" ? "（当年清零）" : ""}</option>`;
-  }).join("")}</select></div>
-        <div><label>子类 / 档位</label>
-          <select id="mf_sub" onchange="meritFormSub(this.value)"></select></div>
-      </div>
-      <div class="row">
-        <div><label>功勋值（分）<b class="ef-req">*</b></label>
-          <input id="mf_score" type="number" min="0" max="100" step="1" value="${Number(score0) || 0}">
-          <div class="ef-tip" id="mf_score_tip"></div></div>
-        <div><label>发生日期</label>
-          <input id="mf_at" type="date" value="${d.at ? fmtD(d.at) : fmtD(Date.now())}"></div>
-      </div>
-      <div class="ef-rule" id="mf_rule">${esc(t0.rule)}</div>
-    </div>
-    <div class="ef-sec"><div class="ef-sec-t">${ic("doc")} 事由与佐证</div>
-      <div><label>事由标题 <b class="ef-req">*</b></label>
-        <input id="mf_title" value="${esc(d.title || "")}" maxlength="60" placeholder="如：12 月绩效 S 级 / 主导 XX 项目指标达成"></div>
-      <div style="margin-top:10px"><label>详细说明</label>
-        <textarea id="mf_desc" rows="3" placeholder="标志性行为、事件经过、达成结果，便于管委会评定与公示">${esc(d.desc || "")}</textarea></div>
-      <div style="margin-top:12px"><label>佐证资料（图片 / 文档 / 视频，单个不超过 25MB）</label>
-        <div class="mt-drop" id="mf_drop" onclick="document.getElementById('mf_file').click()">
-          ${ic("upload")}<span>点击选择文件，可一次选多个</span>
-          <input type="file" id="mf_file" multiple style="display:none" onchange="meritUpload(this)">
-        </div>
-        <div class="mt-files" id="mf_files"></div>
-        <div class="mt-up" id="mf_up" style="display:none">${ic("clock")} 正在上传…</div>
-      </div>
-    </div>
-    <div class="ef-sec"><div class="ef-sec-t">${ic("check")} 评定状态</div>
-      <div class="row">
-        <div><label>当前阶段</label>
-          <select id="mf_stage" onchange="meritFormStage(this.value)">${MERIT_STAGES.map(function (s) {
-    return `<option value="${s.k}"${d.stage === s.k ? " selected" : ""}>${esc(s.t)}</option>`;
-  }).join("")}</select></div>
-        <div><label>评定人 / 备注</label>
-          <input id="mf_note" value="${esc(d.lastNote || "")}" maxlength="60" placeholder="管委会评定结论或 CEO 意见"></div>
-      </div>
-      <div class="ef-tip">现代（申报 → 管委会评定 → CEO 核定 → 公示）在「详情」里也能推进；改回「未通过」的记录不计入个人累计。</div>
-    </div>
-    <div class="ef-actions">
-      <button class="btn" onclick="meritSave('${id || ""}')">${ic("check")} 保存</button>
-      <button class="btn ghost" onclick="closeModal()">取消</button>
-      ${!isNew ? `<button class="btn ghost" style="color:var(--bad,#d9534f);margin-left:auto" onclick="meritDel('${id}')">${ic("trash")} 删除</button>` : ""}
-    </div>`;
-  document.getElementById("modal").style.display = "flex";
-  meritFormType(d.type, d.sub, score0);
-  meritFormFilesRender();
-}
-function meritFormType(k, keepSub, keepScore) {
-  var t = meritTypeDef(k);
-  var sel = document.getElementById("mf_sub");
-  if (sel) {
-    sel.innerHTML = t.subs.map(function (x) { return `<option value="${x.k}">${esc(x.t)}</option>`; }).join("");
-    if (keepSub) sel.value = keepSub;
-    if (!sel.value && t.subs.length) sel.value = t.subs[0].k;
-  }
-  var rule = document.getElementById("mf_rule");
-  if (rule) rule.textContent = t.rule;
-  var tip = document.getElementById("mf_score_tip");
-  if (tip) {
-    tip.textContent = k === "special" ? "特殊贡献每次 50—100 分，按实际贡献填写"
-      : k === "violation" ? "违规记录不计分，经认定后当年功勋值清零"
-        : "按制度固定分值，一般不修改";
-  }
-  var sc = document.getElementById("mf_score");
-  if (sc) {
-    if (keepScore != null) sc.value = keepScore;
-    else sc.value = meritSubScore(k, sel ? sel.value : "");
-    sc.readOnly = !(k === "special");
-  }
-}
-function meritFormSub(sub) {
-  var kEl = document.getElementById("mf_type");
-  var k = kEl ? kEl.value : "";
-  var sc = document.getElementById("mf_score");
-  if (sc && k !== "special") sc.value = meritSubScore(k, sub);
-}
-function meritFormStage(k) {
-  var tip = document.getElementById("mf_note");
-  if (k === "published" && tip) tip.placeholder = "公示范围与时间";
-}
-function meritFormFilesRender() {
-  var box = document.getElementById("mf_files");
-  if (!box) return;
-  if (!MERIT_EDIT.files.length) { box.innerHTML = ""; return; }
-  box.innerHTML = MERIT_EDIT.files.map(function (f, i) {
-    var kind = meritKindOf(f.mime, f.name);
-    var src = meritFileSrc(f);
-    var prev = kind === "image" && src
-      ? `<span class="mt-f-thumb"><img src="${esc(src)}" alt=""></span>`
-      : `<span class="mt-f-thumb">${ic(meritKindIc(kind))}</span>`;
-    return `<div class="mt-f">${prev}
-      <div style="min-width:0;flex:1">
-        <div class="mt-f-n">${esc(f.name || "文件")}</div>
-        <div class="mt-f-s">${meritKindTxt(kind)} · ${meritFileSize(f.size)}${f.url ? "" : " · 仅本机"}</div>
-      </div>
-      <button class="icon-btn" title="移除" onclick="meritFileDel(${i})">${ic("x")}</button>
-    </div>`;
-  }).join("");
-}
-function meritFileDel(i) {
-  MERIT_EDIT.files.splice(i, 1);
-  meritFormFilesRender();
-}
-async function meritUpload(input) {
-  var files = Array.prototype.slice.call(input.files || []);
-  input.value = "";
-  if (!files.length) return;
-  var up = document.getElementById("mf_up");
-  if (up) up.style.display = "flex";
-  var bad = 0, fail = 0;
-  for (var i = 0; i < files.length; i++) {
-    var f = files[i];
-    if (f.size > 25 * 1024 * 1024) { bad++; continue; }
-    try {
-      var meta = await storeOriginalFile(f);
-      if (!meta || (!meta.url && !meta.dataUrl)) { fail++; continue; }
-      MERIT_EDIT.files.push({ key: meta.key || "", name: meta.name || f.name, mime: meta.type || f.type || "", size: meta.size || f.size || 0, url: meta.url || "", dataUrl: meta.dataUrl || "" });
-    } catch (e) { fail++; }
-  }
-  if (up) up.style.display = "none";
-  meritFormFilesRender();
-  if (bad) toast(bad + " 个文件超过 25MB，已跳过");
-  if (fail) toast(fail + " 个文件上传失败，请重试");
-  if (!bad && !fail) toast(files.length + " 个文件已上传");
-}
-function meritSave(id) {
-  if (!empSensitiveView()) return toast("仅管理员 / 人力资源部可登记功勋值");
-  var g = function (k) { var el = document.getElementById(k); return el ? el.value : ""; };
-  var empId = g("mf_emp");
-  if (!empId) return toast("请先选择员工");
-  var e = empOfById(empId);
-  if (!e) return toast("员工档案不存在");
-  var type = g("mf_type") || "perf";
-  var sub = g("mf_sub") || "";
-  var score = Number(g("mf_score")) || 0;
-  if (type === "special" && (score < 50 || score > 100)) return toast("特殊贡献功勋值需在 50—100 之间");
-  if (type !== "violation" && score <= 0 && type !== "perf") return toast("请填写功勋值分值");
-  var title = g("mf_title").trim();
-  if (!title) return toast("请填写事由标题");
-  var year = Number(g("mf_year")) || new Date().getFullYear();
-  var month = Number(g("mf_month")) || (new Date().getMonth() + 1);
-  if (year > new Date().getFullYear()) return toast("不能登记未来年度的功勋值");
-  if (meritIsSettled(year)) return toast(year + " 年度" + MERIT_UNSETTLE_MSG);
-  var at = g("mf_at") ? new Date(g("mf_at") + "T12:00:00").getTime() : Date.now();
-  var stage = g("mf_stage") || "declared";
-  var note = g("mf_note").trim();
-  var now = Date.now();
-  var rec = id ? meritAll().filter(function (x) { return x.id === id; })[0] : null;
-  if (id && !rec) return toast("记录不存在");
-  var isNew = !rec;
-  if (isNew) {
-    rec = { id: "mt" + now.toString(36) + Math.random().toString(36).slice(2, 6), createdAt: now, createdBy: nowUser(), audit: [] };
-    DB.merits = DB.merits || [];
-    DB.merits.push(rec);
-  }
-  var before = JSON.stringify([rec.empId, rec.type, rec.sub, rec.score, rec.title, rec.year, rec.month, rec.stage]);
-  rec.empId = empId;
-  rec.empName = e.name || "";
-  rec.empNo = e.empNo || "";
-  rec.dept = e.dept || "";
-  rec.posName = e.posName || "";
-  rec.year = year; rec.month = month;
-  rec.type = type; rec.sub = sub; rec.score = type === "violation" ? 0 : score;
-  rec.title = title; rec.desc = g("mf_desc").trim();
-  rec.at = at;
-  rec.stage = stage;
-  rec.files = MERIT_EDIT.files.slice();
-  if (note) { rec.lastNote = note; rec.audit = (rec.audit || []).concat([{ k: stage, by: nowUser(), at: now, note: note }]); }
-  rec.updatedAt = now;
-  rec.updatedBy = nowUser();
-  var changed = before !== JSON.stringify([rec.empId, rec.type, rec.sub, rec.score, rec.title, rec.year, rec.month, rec.stage]);
-  logAction("员工", isNew ? "新增功勋值" : "修改功勋值", e.name || "",
-    meritTypeDef(type).t + " · " + meritSubTxt(rec) + " · " + (type === "violation" ? "当年清零" : score + " 分") + " · " + year + "/" + month);
-  save(); closeModal(); render();
-  toast(isNew ? "已记录 " + (e.name || "") + " 的" + meritTypeDef(type).t + " " + (type === "violation" ? "（清零）" : score + " 分")
-    : (changed ? "功勋值记录已更新" : "没有变化"));
-}
-function meritDel(id) {
-  if (!empSensitiveView()) return toast("仅管理员 / 人力资源部可删除");
-  var m = meritAll().filter(function (x) { return x.id === id; })[0];
-  if (!m) return;
-  var who = meritEmpOf(m);
-  if (meritIsSettled(m.year)) return toast(m.year + " 年度" + MERIT_UNSETTLE_MSG);
-  if (!window.confirm(`确认删除 ${who.name} 的这条「${meritTypeDef(m.type).t}」记录（${m.year}/${m.month}）？\n删除后个人 / 年度 / 月度累计都会重算，且无法恢复。`)) return;
-  tomb("merits", id);
-  DB.merits = (DB.merits || []).filter(function (x) { return x.id !== id; });
-  logAction("员工", "删除功勋值", who.name, meritTypeDef(m.type).t + " · " + (m.title || ""));
-  save(); closeModal(); render();
-  toast("记录已删除");
-}
-/* 详情：全字段 + 佐证预览 + 阶段推进 */
-function meritDetail(id) {
-  var m = meritAll().filter(function (x) { return x.id === id; })[0];
-  if (!m) return toast("记录不存在");
-  var t = meritTypeDef(m.type), st = meritStageDef(m.stage);
-  var who = meritEmpOf(m);
-  var files = m.files || [];
-  var mb = document.getElementById("modalBody");
-  mb.classList.remove("sheet");
-  mb.dataset.kind = "meritDetail";
-  mb.innerHTML = `<h3>${ic(t.ic || "doc")} ${esc(t.t)} · ${esc(who.name)}
-      <button class="icon-btn" onclick="closeModal()">${ic("x")}</button></h3>
-    <div class="mt-det-h">
-      <div class="mt-det-score${m.type === "violation" ? " bad" : ""}">${m.type === "violation" ? "当年清零" : (m.score || 0) + "<span>分</span>"}</div>
-      <div style="min-width:0;flex:1">
-        <div class="mt-det-t">${esc(m.title || "（未填写事由）")}</div>
-        <div class="mut" style="font-size:12px;margin-top:3px">
-          ${esc([who.empNo || "", who.dept || "", who.posName || ""].filter(Boolean).join(" · ") || "—")}
-          · ${m.year} 年 ${m.month} 月 · ${esc(meritSubTxt(m))}</div>
-      </div>
-      <i class="mt-tag ${st.cls}">${esc(st.t)}</i>
-    </div>
-    ${m.desc ? `<div class="mt-det-desc">${esc(m.desc)}</div>` : ""}
-    <div class="mt-det-kv">
-      <div><span>计入个人累计</span><b>${meritEffective(m) ? "是" : "否（未通过审核或为违规记录）"}</b></div>
-      <div><span>发生日期</span><b>${m.at ? fmtD(m.at) : "—"}</b></div>
-      <div><span>登记人</span><b>${esc(m.createdBy || "—")}</b></div>
-      <div><span>最后更新</span><b>${m.updatedAt ? fmtDT(m.updatedAt) : "—"}</b></div>
-    </div>
-    <div class="mt-det-sec">${ic("doc")} 佐证资料 <span class="mut">${files.length} 个</span></div>
-    ${files.length ? `<div class="mt-det-files">${files.map(function (f, i) {
-    var kind = meritKindOf(f.mime, f.name), src = meritFileSrc(f);
-    if (kind === "image") return `<a class="mt-df" href="${esc(src)}" target="_blank" rel="noopener">
-          <img src="${esc(src)}" alt="${esc(f.name || "")}" loading="lazy">
-          <span>${esc(f.name || "图片")}</span></a>`;
-    if (kind === "video") return `<div class="mt-df wide"><video src="${esc(src)}" controls preload="metadata"></video>
-          <span>${ic("video")} ${esc(f.name || "视频")} · ${meritFileSize(f.size)}</span></div>`;
-    if (kind === "audio") return `<div class="mt-df wide"><audio src="${esc(src)}" controls preload="metadata"></audio>
-          <span>${ic("audio")} ${esc(f.name || "音频")}</span></div>`;
-    return `<a class="mt-df" href="${esc(src)}" target="_blank" rel="noopener">
-          ${ic(meritKindIc(kind))}<span>${esc(f.name || "文件")}<br><i>${meritKindTxt(kind)} · ${meritFileSize(f.size)}</i></span></a>`;
-  }).join("")}</div>` : `<div class="mt-det-empty">${ic("doc")} 这条记录没有上传佐证资料</div>`}
-    ${(m.audit || []).length ? `<div class="mt-det-sec">${ic("clock")} 评定轨迹</div>
-      <div class="mt-timeline">${(m.audit || []).map(function (a) {
-    var s = meritStageDef(a.k);
-    return `<div class="mt-tl-i"><i class="dot ${s.cls}"></i><div>
-          <div class="mt-tl-t">${esc(s.t)} <span class="mut">${esc(a.by || "")} · ${a.at ? fmtDT(a.at) : ""}</span></div>
-          ${a.note ? `<div class="mt-tl-n">${esc(a.note)}</div>` : ""}</div></div>`;
-  }).join("")}</div>` : ""}
-    <div class="ef-rule" style="margin-top:12px">${esc(t.rule)}</div>
-    <div class="ef-actions">
-      ${empSensitiveView() ? `<button class="btn" onclick="closeModal();openMeritForm('${m.id}')">${ic("edit")} 修改</button>` : ""}
-      ${empSensitiveView() && m.stage === "declared" ? `<button class="btn ghost" onclick="meritAdvance('${m.id}','reviewed')">管委会评定通过</button>` : ""}
-      ${empSensitiveView() && (m.stage === "reviewed" || m.stage === "declared") ? `<button class="btn ghost" onclick="meritAdvance('${m.id}','approved')">CEO 核定</button>` : ""}
-      ${empSensitiveView() && m.stage === "approved" ? `<button class="btn ghost" onclick="meritAdvance('${m.id}','published')">公示</button>` : ""}
-      <button class="btn ghost" onclick="closeModal()">关闭</button>
-    </div>`;
-  document.getElementById("modal").style.display = "flex";
-}
-function meritAdvance(id, stage) {
-  if (!empSensitiveView()) return toast("仅管理员 / 人力资源部可推进评定");
-  var m = meritAll().filter(function (x) { return x.id === id; })[0];
-  if (!m) return;
-  var s = meritStageDef(stage);
-  m.stage = stage;
-  m.audit = (m.audit || []).concat([{ k: stage, by: nowUser(), at: Date.now(), note: "" }]);
-  m.updatedAt = Date.now();
-  m.updatedBy = nowUser();
-  var who = meritEmpOf(m);
-  logAction("员工", "功勋值流转", who.name, meritTypeDef(m.type).t + " → " + s.t);
-  save(); render(); meritDetail(id);
-  toast("已推进到「" + s.t + "」");
-}
-/* 一键公示：把本年度 CEO 已核的记录标为已公示 */
-function meritPublishAll() {
-  if (!empSensitiveView()) return toast("仅管理员 / 人力资源部可公示");
-  var year = new Date().getFullYear();
-  var list = meritAll().filter(function (m) { return m.year === year && m.stage === "approved"; });
-  if (!list.length) return toast("没有待公示的记录");
-  if (!window.confirm(`将 ${year} 年度 ${list.length} 条「CEO 已核」记录标记为已公示？`)) return;
-  var now = Date.now();
-  list.forEach(function (m) {
-    m.stage = "published";
-    m.audit = (m.audit || []).concat([{ k: "published", by: nowUser(), at: now, note: "年度公示" }]);
-    m.updatedAt = now; m.updatedBy = nowUser();
-  });
-  logAction("员工", "公示功勋值", year + " 年度", list.length + " 条");
-  save(); render();
-  toast(list.length + " 条记录已公示");
-}
-
-/* ---------- 年度清算：一年一清算，清算即封账 ---------- */
-function meritSettleRow(y) {
-  var st = meritSettleOf(y);
-  if (st) return { y: y, s: st, n: (st.items || []).length, total: Number(st.total) || 0 };
-  var ids = {};
-  meritRecs(y).forEach(function (m) { if (m.empId) ids[m.empId] = 1; });
-  var total = 0, n = 0;
-  Object.keys(ids).forEach(function (id) { total += meritYearSum(id, y).total; n++; });
-  return { y: y, s: null, n: n, total: total };
-}
-function meritSettlePanel() {
-  var curY = new Date().getFullYear();
-  var ys = meritYearOpts().filter(function (y) {
-    return y <= curY && (y === curY || meritIsSettled(y) || meritRecs(y).length);
-  });
-  if (!ys.length) return "";
-  var rows = ys.map(function (y) {
-    var r = meritSettleRow(y), st = r.s;
-    return `<div class="mt-srow">
-      <span class="mt-s-y"><b>${y}</b></span>
-      <span class="mt-s-n">${r.n} 人</span>
-      <span class="mt-s-t"><b>${r.total}</b> 分</span>
-      <span class="mt-s-st">${st
-        ? `<i class="mt-tag green">已清算</i><span class="mt-s-meta">${fmtD(st.at)} · ${esc(st.by || "—")}</span>`
-        : `<i class="mt-tag gray">未清算</i><span class="mt-s-meta">${y === curY ? "年度结束后核算" : "可补做清算"}</span>`}</span>
-      <span class="mt-s-act">${empSensitiveView() ? (st
-        ? `<button class="btn xs ghost" onclick="meritUnsettleYear(${y})">撤销</button>`
-        : `<button class="btn xs ghost" onclick="meritSettleYear(${y})">清算</button>`) : "—"}</span>
-    </div>`;
-  }).join("");
-  var pendN = ys.filter(function (y) { return !meritIsSettled(y) && meritRecs(y).length; }).length;
-  return `<div class="panel mt-settle">
-    <div class="mt-prof-h" style="margin-top:0">${ic("lock")} 年度清算（一年一清算）
-      <span class="mut" style="font-weight:500;margin-left:4px">清算后该年度封账，个人累计按清算值叠加</span>
-      ${pendN ? `<span class="mt-tag warn" style="margin-left:auto">${pendN} 个年度待清算</span>` : ""}</div>
-    <div class="mt-srow h"><span>年度</span><span class="mt-s-n">参与人数</span><span>年度合计</span><span>清算状态</span><span class="mt-s-act">操作</span></div>
-    ${rows}
-    <div class="ef-tip" style="padding:8px 2px 0">参与人数 = 该年度有功勋值记录的人数。
-      在职期间历史数据长期保留；离职人员在离职后 ${MERIT_KEEP_YEARS} 年内仍可查询，期满自动归档（记录不删除）。</div>
-  </div>`;
-}
-function meritSettleYear(year) {
-  if (!empSensitiveView()) return toast("仅管理员 / 人力资源部可执行年度清算");
-  var y = Number(year) || 0;
-  if (!y) return toast("请选择要清算的年度");
-  if (y > new Date().getFullYear()) return toast("未来年度不需要清算");
-  if (meritIsSettled(y)) return toast(y + " 年度已完成清算");
-  var ids = {};
-  meritRecs(y).forEach(function (m) { if (m.empId) ids[m.empId] = 1; });
-  var items = [], total = 0;
-  Object.keys(ids).forEach(function (id) {
-    var e = empOfById(id) || {};
-    var v = meritSum(id, y), g = meritEligibility(id, y);
-    var voided = !!g.voided;
-    items.push({
-      empId: id, empName: e.name || "", empNo: e.empNo || "", dept: e.dept || "", posName: e.posName || "",
-      status: e.status || "", total: voided ? 0 : v.total, n: v.n, voided: voided,
-      by: { perf: v.perf, value: v.value, biz: v.biz, special: v.special, mile: v.mile },
-      months: meritMonthAgg(id, y), elig: !!g.ok,
-      fail: g.items.filter(function (x) { return !x.ok; }).map(function (x) { return x.t; })
-    });
-    total += voided ? 0 : v.total;
-  });
-  if (!items.length) return toast(y + " 年度还没有功勋值记录，无需清算");
-  items.sort(function (a, b) { return b.total - a.total || String(a.empName).localeCompare(String(b.empName), "zh-CN"); });
-  if (!window.confirm(`确认清算 ${y} 年度功勋值？\n\n参与 ${items.length} 人 · 年度合计 ${total} 分。\n清算后该年度数值封账：此后再新增或修改记录需先撤销清算；个人累计按清算值叠加。`)) return;
-  var now = Date.now();
-  var rec = {
-    id: "ms" + y, year: y, at: now, by: nowUser(), total: total, staffN: items.length,
-    n: items.reduce(function (a, x) { return a + x.n; }, 0), items: items
-  };
-  DB.meritSettles = (DB.meritSettles || []).filter(function (x) { return !x || Number(x.year) !== y; }).concat([rec]);
-  logAction("员工", "功勋值年度清算", y + " 年度", `${items.length} 人 · 合计 ${total} 分`);
-  save(); render();
-  toast(`${y} 年度已清算：${items.length} 人 · ${total} 分`);
-}
-function meritUnsettleYear(year) {
-  if (!empSensitiveView()) return toast("仅管理员 / 人力资源部可撤销清算");
-  var y = Number(year) || 0;
-  var st = meritSettleOf(y);
-  if (!st) return;
-  if (!window.confirm(`撤销 ${y} 年度清算？\n\n撤销后该年度恢复为实时计算，可以继续新增 / 修改记录，个人累计随之重算。`)) return;
-  tomb("meritSettles", st.id);
-  DB.meritSettles = (DB.meritSettles || []).filter(function (x) { return !x || Number(x.year) !== y; });
-  logAction("员工", "撤销功勋值清算", y + " 年度", "恢复实时计算");
-  save(); render();
-  toast(`${y} 年度清算已撤销`);
-}
-
-/* ---------- 导出（个人 / 年度 / 月度 三级累计） ---------- */
-function exportMeritCSV(kind, empId) {
-  var selY = Number(meritYear) || 0;
-  var curY = new Date().getFullYear(), curMo = new Date().getMonth() + 1;
-  var rows = [], name = "";
-  if (kind === "summary") {
-    /* 数据里出现过的年度（含已清算），最多取 6 个作为年度独立累计列 */
-    var yset = {};
-    meritAll().forEach(function (m) { var y = Number(m.year); if (y) yset[y] = 1; });
-    meritSettles().forEach(function (st) { yset[Number(st.year)] = 1; });
-    var ycols = Object.keys(yset).map(Number).sort(function (a, b) { return b - a; })
-      .filter(function (y) { return y !== curY; })      /* 当年已有固定列，避免重复表头 */
-      .slice(0, 6);
-    rows.push(["姓名", "工号", "部门", "岗位", "任职状态", "个人累计（全时段）",
-      curY + " 年独立累计", curY + " 年 " + curMo + " 月独立累计"]
-      .concat(ycols.map(function (y) { return y + " 年独立累计"; }))
-      .concat(["月度绩效", "价值观践行", "业务突破", "特殊贡献", "里程碑事件",
-        "累计记录数", "待评定", "结算资格（" + curY + " 年）", "未达标项", "清零年度", "已清算年度"]));
-    meritRoster().forEach(function (e) {
-      var a = meritSumAll(e.id), g = meritYearElig(e.id, curY);
-      var settledYears = (a.years || []).filter(function (o) { return o.settled; })
-        .map(function (o) { return o.year; }).join("、");
-      rows.push([e.name || "", e.empNo || "", e.dept || "", e.posName || "", e.status || "",
-        a.total, meritYearSum(e.id, curY).total, meritMonthAgg(e.id, curY)[curMo - 1] || 0]
-        .concat(ycols.map(function (y) {
-          var hit = (a.years || []).filter(function (o) { return o.year === y; })[0];
-          return hit ? hit.total : 0;
-        }))
-        .concat([a.perf, a.value, a.biz, a.special, a.mile, a.n, a.pending,
-          g.ok ? "具备资格" : "不具备资格",
-          g.items.filter(function (x) { return !x.ok; }).map(function (x) { return x.t; }).join("；"),
-          (a.voidYears || []).join("、"), settledYears]));
-    });
-    name = `功勋值-个人与年度累计-${curY}.csv`;
-  } else if (kind === "month") {
-    rows.push(["姓名", "工号", "部门", "岗位", "任职状态", "年度", "月份",
-      "当月独立累计", "年内累计", "计入条数", "年度清算"]);
-    var who = empId ? [empOfById(empId)].filter(Boolean) : meritRoster();
-    who.forEach(function (e) {
-      if (!e) return;
-      var agg = meritAggRows(e.id);
-      var years = selY ? [selY] : Object.keys(agg).map(Number).sort(function (a, b) { return b - a; });
-      years.forEach(function (y) {
-        var st = meritIsSettled(y) ? "已清算" : "未清算";
-        meritMonthRows(e.id, y).forEach(function (r) {
-          if (!selY && !r.v && !r.n) return;       /* 全时段导出只列有数据的月份 */
-          rows.push([e.name || "", e.empNo || "", e.dept || "", e.posName || "", e.status || "",
-            y, r.m, r.v, r.acc, r.n, st]);
-        });
-      });
-    });
-    name = `功勋值-月度独立累计-${selY || "全部年份"}.csv`;
-  } else {
-    var list = kind === "staff" && empId
-      ? meritRecsOfEmp(empId, 0)          /* 个人明细导出全部年度 */
-      : meritRecs(selY);
-    rows.push(["姓名", "工号", "部门", "岗位", "功勋值类型", "子类/档位", "功勋值", "归属年度", "归属月份",
-      "事由", "说明", "当前阶段", "是否计入累计", "年度清算", "佐证数量", "佐证文件", "登记人", "登记时间", "最后更新"]);
-    list.forEach(function (m) {
-      var w = meritEmpOf(m);
-      rows.push([w.name, w.empNo, w.dept, w.posName,
-        meritTypeDef(m.type).t, meritSubTxt(m), m.type === "violation" ? "清零" : (m.score || 0),
-        m.year, m.month, m.title || "", m.desc || "", meritStageDef(m.stage).t,
-        meritEffective(m) ? "是" : "否", meritIsSettled(m.year) ? "已清算" : "未清算",
-        (m.files || []).length, (m.files || []).map(function (f) { return f.name || ""; }).join(" / "),
-        m.createdBy || "", m.createdAt ? fmtDT(m.createdAt) : "", m.updatedAt ? fmtDT(m.updatedAt) : ""]);
-    });
-    if (kind === "staff" && empId) {
-      var e2 = empOfById(empId);
-      name = `功勋值-${(e2 && e2.name) || "员工"}-全部年度.csv`;
-    } else {
-      name = `功勋值-记录明细-${selY || "全部年份"}.csv`;
-    }
-  }
-  if (rows.length <= 1) return toast("没有可导出的数据");
-  downloadCSV(rows, name);
-  logAction("员工", "导出功勋值",
-    kind === "summary" ? "个人与年度累计" : (kind === "month" ? "月度累计" : "记录明细"),
-    `${rows.length - 1} 条 · ${kind === "summary" ? "全时段" : (selY || "全部年份")}`);
-  toast(`已导出 ${rows.length - 1} 行`);
 }
 
 function vOnboard(){
@@ -26564,7 +24960,7 @@ window.addEventListener("resize",()=>{try{updateAsideAuto()}catch(e){}});
 const hashTab=(location.hash||"").replace("#","");
 if(hashTab==="import"){curTab="cands";importOpen=true;
   document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.tab==="cands"));}
-else if(["dash","cands","talent","pos","sched","eval","offer","onboard","mats","staff","timing","offboard","merit","perf","perfGoals","perfReviews","perfApply","perfTpl","report"].includes(hashTab)){curTab=hashTab;
+else if(["dash","cands","talent","pos","sched","eval","offer","onboard","mats","staff","timing","offboard","perf","perfGoals","perfReviews","perfApply","perfTpl","report"].includes(hashTab)){curTab=hashTab;
   document.querySelectorAll(".nav-btn[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===hashTab));}
 /* 账号会话：先恢复会话再首屏渲染，避免「本来已登录」却先闪一下登录门；
    会话只依赖 localStorage 里的 {id,name,at}，不再依赖本地 DB 里是否有账号。 */

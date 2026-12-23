@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-darwin-life-tree",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "达尔文生命树 HR 系统 Agent（DeepSeek Harness 插件包）：模块与口径问答、空白站点搭建、只读汇总与定制规范；不携带任何历史业务数据。",
   "license": "MIT",
   "type": "module",
